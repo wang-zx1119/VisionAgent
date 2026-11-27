@@ -1,6 +1,12 @@
 import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('va.locale')===null) localStorage.setItem('va.locale', JSON.stringify('zh'))
+  })
+})
+
 test('live DeepSeek plans visual tools and shows results and usage in Studio', async ({ page }) => {
   test.skip(!process.env.VA_LIVE_BROWSER_TEST, 'Requires the budgeted isolated DeepSeek app.')
   test.setTimeout(180_000)

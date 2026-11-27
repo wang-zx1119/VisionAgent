@@ -9,28 +9,44 @@ import {
 import {
   api, json, sessionRoute, taskRoute, terminal, type Artifact, type GraphSnapshot, type Profile, type Session, type System, type Task, type Trace,
 } from './api'
-import { ModelsPanel, PreferencesPanel, type Locale, type Theme } from './panels'
+import { ModelsPanel, PreferencesPanel, type Theme } from './panels'
 import { FileLink, SplitIcon, Viewer, type Tab } from './viewers'
 import { useTrace } from './useTrace'
 import { Resources } from './resources'
 import { ComponentGallery } from './component-gallery'
 import { BenchmarkPanel } from './benchmark'
+import { LocaleContext, useCopy, type Locale } from './locale'
 
 const WorkflowEditor = lazy(()=>import('./workflow'))
 
 const presets = [
-  { icon:ScanLine,title:'检测与计数',en:'Detect and count',prompt:'识别并统计图片中的所有物体',file:'sample.jpg' },
-  { icon:FileImage,title:'指定类别检测',en:'Detect people',prompt:'只检测图片中的人物',file:'sample.jpg' },
-  { icon:Film,title:'视频帧分析',en:'Analyze a video frame',prompt:'提取视频第 1 秒的画面并检测物体',file:'sample.mp4' },
+  { icon:ScanLine,title:'检测与计数',en:'Detect and count',prompt:'识别并统计图片中的所有物体',promptEn:'Detect and count all objects in the image',file:'sample.jpg' },
+  { icon:FileImage,title:'指定类别检测',en:'Detect people',prompt:'只检测图片中的人物',promptEn:'Detect only people in the image',file:'sample.jpg' },
+  { icon:Film,title:'视频帧分析',en:'Analyze a video frame',prompt:'提取视频第 1 秒的画面并检测物体',promptEn:'Extract the frame at 1 second and detect objects',file:'sample.mp4' },
 ]
-const statusNames = { pending:'排队中',running:'执行中',paused:'已暂停',completed:'已完成',failed:'失败',cancelled:'已取消' }
-const tools:Record<string,string> = { detect_objects:'目标检测与计数',extract_frame:'提取视频帧',
-  media_metadata:'读取媒体信息',detect_open_vocab:'开放词汇检测',segment_instances:'实例分割',
-  estimate_depth:'相对深度估计',make_point_cloud:'生成点云',track_video:'追踪与计数',
-  reconstruct_scene:'多视角重建',train_inspection:'训练正常参考',inspect_samples:'异常质检',
-  create_dataset:'创建数据集',auto_label_dataset:'批量标注',export_dataset:'导出数据集' }
-const resultNames:Record<string,string> = { detections:'目标检测',mask:'实例分割',depth:'相对深度',point_cloud:'三维点云',
-  video:'视频分析',inspection:'异常质检',dataset:'数据集',frame:'视频帧',image:'图像结果',table:'分析表',report:'报告' }
+const statusNames:Record<string,[string,string]> = { pending:['排队中','Queued'],running:['执行中','Running'],paused:['已暂停','Paused'],completed:['已完成','Completed'],failed:['失败','Failed'],cancelled:['已取消','Cancelled'] }
+const tools:Record<string,[string,string]> = { detect_objects:['目标检测与计数','Detect and count objects'],extract_frame:['提取视频帧','Extract video frame'],
+  media_metadata:['读取媒体信息','Read media metadata'],detect_open_vocab:['开放词汇检测','Open-vocabulary detection'],segment_instances:['实例分割','Segment instances'],
+  estimate_depth:['相对深度估计','Estimate relative depth'],make_point_cloud:['生成点云','Generate point cloud'],track_video:['追踪与计数','Track and count'],
+  reconstruct_scene:['多视角重建','Reconstruct multiple views'],train_inspection:['训练正常参考','Train normal reference'],inspect_samples:['异常质检','Inspect anomalies'],
+  create_dataset:['创建数据集','Create dataset'],auto_label_dataset:['批量标注','Label in batch'],export_dataset:['导出数据集','Export dataset'] }
+const resultNames:Record<string,[string,string]> = { detections:['目标检测','Detections'],mask:['实例分割','Instance segmentation'],depth:['相对深度','Relative depth'],point_cloud:['三维点云','3D point cloud'],
+  video:['视频分析','Video analysis'],inspection:['异常质检','Anomaly inspection'],dataset:['数据集','Dataset'],frame:['视频帧','Video frame'],image:['图像结果','Image result'],table:['分析表','Analysis table'],report:['报告','Report'] }
+
+const demoNames:Record<string,[string,string]> = {
+  objects:['开放词汇检测与实例分割','Open-vocabulary detection and instance segmentation'],
+  traffic:['交通流量与视频追踪','Traffic analysis and video tracking'],
+  room:['室内空间与三维点云','Indoor geometry and 3D point clouds'],
+  sfm:['多视角稀疏重建','Sparse multi-view reconstruction'],
+  inspection:['工业异常质检','Industrial anomaly inspection'],
+  dataset:['批量标注与数据集导出','Batch annotation and dataset export'],
+  nearest:['最近三个物体的独立点云','Individual point clouds for the three nearest objects'],
+}
+
+function copyName(t:(zh:string,en:string)=>string, names:Record<string,[string,string]>, key:string, fallback=key) {
+  const label=names[key]
+  return label?t(...label):fallback
+}
 
 type Demo = { id:string;title:string;files:{name:string;url:string}[];ready:boolean }
 type ToolSpec = { id:string;name:string;description:string;input_schema:{properties?:Record<string,{description?:string;default?:unknown}>;required?:string[]} }
@@ -77,15 +93,16 @@ function IconButton({label,children,onClick,active=false}:{label:string;children
 }
 
 function TraceList({events}:{events:Trace[]}) {
+  const t=useCopy()
   const outcomes=new Map(events.filter(e=>e.type==='tool_result'||e.type==='tool_error').map(e=>[e.payload.call_id,e]))
   return <div className="trace-list">{events.filter(e=>e.type==='tool_started').map(e=>{
     const outcome=outcomes.get(e.payload.call_id)
     const progress=events.filter(p=>p.type==='progress'&&p.payload.name===e.payload.name).at(-1)
     return <details key={e.id}>
       <summary><span className={'dot '+(outcome?.type==='tool_error'?'bad':outcome?'ok':'')}/>
-        <span>{tools[e.payload.name??'']??e.payload.name}</span><small>{outcome?.payload.elapsed_ms!==undefined?
-          `${outcome.payload.elapsed_ms} ms`:outcome?.type==='tool_error'?'失败':
-          progress?`${progress.payload.done}/${progress.payload.total}`:'运行中'}</small></summary>
+        <span>{copyName(t, tools, e.payload.name??'')}</span><small>{outcome?.payload.elapsed_ms!==undefined?
+          `${outcome.payload.elapsed_ms} ms`:outcome?.type==='tool_error'?t('失败','Failed'):
+          progress?`${progress.payload.done}/${progress.payload.total}`:t('运行中','Running')}</small></summary>
       <pre>{e.payload.arguments}</pre>{outcome?.payload.error&&<p className="error-text">{outcome.payload.error}</p>}
     </details>
   })}</div>
@@ -99,7 +116,7 @@ export function Studio() {
   const [graph,setGraph]=useState<GraphSnapshot|null>(null)
   const [preset,setPreset]=useState<string>()
   const [preview,setPreview]=useState<Demo|null>(null)
-  const [locale,setLocale]=useSaved<Locale>('locale','zh')
+  const [locale,setLocale]=useSaved<Locale>('locale','en')
   const [left,setLeft]=useSaved('explorer',true)
   const [right,setRight]=useSaved('agent',true)
   const [leftWidth,setLeftWidth]=useSaved('explorerWidth',232)
@@ -157,6 +174,8 @@ export function Studio() {
   const canRun=mode==='agent'?system?.provider.llm_ready&&!testMode:!!tool||!!preset||testMode
   const other=tabs.find(tab=>tab.id===split)
   const t=(cn:string,en:string)=>locale==='zh'?cn:en
+  const tabTitle=(tab:Tab)=>tab.result?copyName(t,resultNames,tab.result.kind):tab.title
+  const demoTitle=(demo:Demo)=>copyName(t,demoNames,demo.id,demo.title)
   const refreshSystem=()=>api<System>('/system').then(setSystem).catch(error=>setError(error.message))
 
   useEffect(()=>{document.documentElement.dataset.theme=theme},[theme])
@@ -198,9 +217,9 @@ export function Studio() {
   useEffect(()=>{
     if(!lastResult?.payload.result)return
     const result=lastResult.payload.result
-    const virtual:Tab={id:'r'+lastResult.id,title:resultNames[result.kind]??result.kind,result}
+    const virtual:Tab={id:'r'+lastResult.id,title:result.kind,result}
     setTabs(tabs=>{
-      const newTabs=outputs.map(({id,payload})=>({id:'r'+id,title:resultNames[payload.result!.kind]??payload.result!.kind,result:payload.result}))
+      const newTabs=outputs.map(({id,payload})=>({id:'r'+id,title:payload.result!.kind,result:payload.result}))
       return [...tabs,...newTabs.filter(item=>!tabs.some(tab=>tab.id===item.id))]
     })
     if(result.kind!=='table'||outputs.length===1)setActiveTab(current=>current==='workflow'?current:virtual.id)
@@ -267,7 +286,7 @@ export function Studio() {
     setView('work');setSelected(row);setError('');setPalette(false);setOutputSince(0)
   }
   async function queue(workspace:Session,body:Record<string,unknown>) {
-    const row=await api<Task>(sessionRoute(workspace.id)+'/tasks',json(body))
+    const row=await api<Task>(sessionRoute(workspace.id)+'/tasks',json({...body,locale}))
     setTasks(rows=>[row,...rows.filter(item=>item.id!==row.id)])
     openTask(row);setRight(true);setPending([]);setPrompt('');setPreset(undefined)
   }
@@ -285,7 +304,7 @@ export function Studio() {
     if((!prompt.trim()&&!tool)||active||busy||!canRun)return
     void operation(async()=>{
       const workspace=session??await createSession()
-      const body:Record<string,unknown>={prompt:prompt.trim()||tools[tool]||tool,input_ids:pending.map(item=>item.id),profile}
+      const body:Record<string,unknown>={prompt:prompt.trim()||copyName(t,tools,tool),input_ids:pending.map(item=>item.id),profile}
       if(mode==='agent')body.agent=true
       else if(tool){
         const values=JSON.parse(params)
@@ -300,7 +319,7 @@ export function Studio() {
         ]}
         else {
           body.tool='detect_objects'
-          body.parameters={artifact_id:artifact,...(prompt===presets[1].prompt?{labels:['person']}:{})}
+          body.parameters={artifact_id:artifact,...([presets[1].prompt,presets[1].promptEn].includes(prompt)?{labels:['person']}:{})}
         }
       }
       await queue(workspace,body)
@@ -309,14 +328,14 @@ export function Studio() {
   function runDirect(name:string,parameters:Record<string,unknown>) {
     if(!session||active)return
     const ids=[...new Set(Object.values(parameters).flat().filter(item=>typeof item==='string'&&/^[0-9a-f]{32}$/.test(item)))]
-    void operation(()=>queue(session,{prompt:tools[name]??name,input_ids:ids,tool:name,parameters,profile}))
+    void operation(()=>queue(session,{prompt:copyName(t,tools,name),input_ids:ids,tool:name,parameters,profile}))
   }
   function runDemo(demo:Demo) {
     if(!demo.ready||active)return
     void operation(async()=>{
-      const workspace=await createSession(demo.title)
+      const workspace=await createSession(demoTitle(demo))
       const files=await upload(await Promise.all(demo.files.map(exampleFile)),workspace)
-      await queue(workspace,{prompt:demo.title,input_ids:files.map(item=>item.id),demo:demo.id,profile})
+      await queue(workspace,{prompt:demoTitle(demo),input_ids:files.map(item=>item.id),demo:demo.id,profile})
       setShowDemos(false);setPreview(null)
     })
   }
@@ -327,13 +346,13 @@ export function Studio() {
     {!!pending.length&&<div className="attachments">{pending.map(item=><div key={item.id} className="attachment">
       {item.mime.startsWith('video/')?<video src={item.url} controls preload="metadata" aria-label={item.name}/>:
         item.mime.startsWith('image/')?<img src={item.url} alt={item.name}/>:<File size={18}/>}
-      <div><span>{item.name}</span><IconButton label={`移除 ${item.name}`} onClick={()=>setPending(rows=>rows.filter(row=>row.id!==item.id))}><X size={13}/></IconButton></div>
+      <div><span>{item.name}</span><IconButton label={t(`移除 ${item.name}`,`Remove ${item.name}`)} onClick={()=>setPending(rows=>rows.filter(row=>row.id!==item.id))}><X size={13}/></IconButton></div>
     </div>)}</div>}
     <textarea aria-label={t('分析指令','Analysis prompt')} value={prompt} maxLength={8000} rows={2}
       placeholder={t('描述你想分析的内容，或拖入文件…','Describe the analysis or drop a file…')} onChange={event=>setPrompt(event.target.value)}/>
     {mode==='workflow'&&tool&&<details className="tool-params"><summary>{t('工具参数（JSON）','Tool parameters (JSON)')}</summary>
       <span>{toolList.find(item=>item.id===tool)?.description}</span>
-      <textarea aria-label="工具参数 JSON" value={params} onChange={event=>setParams(event.target.value)}/></details>}
+      <textarea aria-label={t('工具参数 JSON','Tool arguments JSON')} value={params} onChange={event=>setParams(event.target.value)}/></details>}
     <div className="compose-row">
       <input ref={file} type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.mov,.avi"
         onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';
@@ -366,7 +385,7 @@ export function Studio() {
   const fileRows=artifacts
   const logged=events.filter(event=>event.id>outputSince).filter(e=>output==='errors'?e.type==='tool_error'||e.payload.status==='failed':
     output==='logs'?['status','progress','usage'].includes(e.type):output==='output'?['text','report'].includes(e.type):true)
-  return <div className="studio-shell">
+  return <LocaleContext.Provider value={locale}><div className="studio-shell">
     <header className="titlebar">
       <Brand/>
       <button className="command-bar" onClick={()=>{setFilter('');setPalette(true)}}><Search size={14}/>
@@ -429,13 +448,19 @@ export function Studio() {
         {view==='home'&&<div className="home-page">
           <div className="home-content" data-gallery={showDemos}><div className="home-brand"><Brand iconOnly/></div>
             <h1>{t('今天想探索什么？','What would you like to explore?')}</h1>
-            <p>{t('从图像、视频到空间，选择一个文件开始分析。','Explore images, videos, and the space around them.')}</p>
+            <p>{t('从图像、视频到空间，选择一个文件开始分析。','From visual perception to spatial intelligence.')}</p>
             {composer}
             {errors&&<p role="alert" className="error-text home-error">{errors}</p>}
             {mode==='agent'&&!system?.provider.llm_ready&&<p className="home-note"><button type="button" className="text-action" onClick={()=>setView('settings')}>{t('在设置中连接在线规划模型','Connect a planner in Settings')}</button></p>}
-            <div className="quick-actions">{presets.map(({icon:Icon,title,en,prompt:text,file})=><button key={file+title} disabled={busy||loading}
-              onClick={()=>{setPrompt(text);setMode('workflow');setTool('');setPreset(file);if(!pending.length)void operation(async()=>{
-                const items=await upload([await exampleFile({url:'/examples/'+file,name:file})]);setPending(items)})}}>
+            <div className="quick-actions">{presets.map(({icon:Icon,title,en,prompt:text,promptEn,file})=><button key={file+title} disabled={busy||loading}
+              onClick={()=>{
+                setPrompt(t(text,promptEn));setMode('workflow');setTool('')
+                if(pending.length)setPreset(file)
+                else void operation(async()=>{
+                  const items=await upload([await exampleFile({url:'/examples/'+file,name:file})])
+                  setPending(items);setPreset(file)
+                })
+              }}>
               <Icon size={15}/>{t(title,en)}</button>)}
               {demos.filter(demo=>['objects','room'].includes(demo.id)).map(demo=><button key={demo.id}
                 disabled={busy||!demo.ready||active} onClick={()=>runDemo(demo)}>
@@ -449,7 +474,7 @@ export function Studio() {
                 <video src={demo.files[0].url} muted preload="metadata"/>:
                 demo.ready&&<img src={demo.files[0]?.url} alt="" loading="lazy"/>}</button>
               <button className="demo-run" disabled={busy||!demo.ready} onClick={()=>runDemo(demo)}>
-                <span>{demo.title}</span>{!demo.ready&&<small>{t('待安装素材','Media required')}</small>}<ArrowRight size={14}/>
+                <span>{demoTitle(demo)}</span>{!demo.ready&&<small>{t('待安装素材','Media required')}</small>}<ArrowRight size={14}/>
               </button>
             </div>)}</div>}
           </div></div>}
@@ -462,13 +487,13 @@ export function Studio() {
           <div className="editor-tabs" role="tablist" aria-label={t('结果标签页','Result tabs')}>
             {isGraph&&<div className="tab" data-selected={workflowOpen}><button role="tab" aria-selected={workflowOpen}
               onClick={()=>setActiveTab('workflow')}><GitBranch size={14}/>{t('工作流','Workflow')}</button></div>}{tabs.map(tab=><div className="tab" key={tab.id} data-selected={tab.id===activeTab}>
-            <button role="tab" aria-selected={tab.id===activeTab} onClick={()=>setActiveTab(tab.id)}><File size={13}/>{tab.title}</button>
-            <IconButton label={`关闭 ${tab.title}`} onClick={()=>{
+            <button role="tab" aria-selected={tab.id===activeTab} onClick={()=>setActiveTab(tab.id)}><File size={13}/>{tabTitle(tab)}</button>
+            <IconButton label={t(`关闭 ${tabTitle(tab)}`,`Close ${tabTitle(tab)}`)} onClick={()=>{
               setTabs(rows=>rows.filter(item=>item.id!==tab.id))
               if(activeTab===tab.id)setActiveTab(tabs.filter(item=>item.id!==tab.id).at(-1)?.id??'')
               if(split===tab.id)setSplit('')
             }}><X size={13}/></IconButton></div>)}</div>
-          <div className="crumb"><span>{session?.title??t('工作区','Workspace')}</span><ChevronRight size={13}/><strong>{workflowOpen?t('工作流','Workflow'):current?.title??t('视觉编辑器','Visual editor')}</strong>
+          <div className="crumb"><span>{session?.title??t('工作区','Workspace')}</span><ChevronRight size={13}/><strong>{workflowOpen?t('工作流','Workflow'):current?tabTitle(current):t('视觉编辑器','Visual editor')}</strong>
             <div className="spacer"/>
             {current?.artifact?.task_id&&tasks.some(row=>row.id===current.artifact?.task_id)&&
               <button className="source-task" onClick={()=>openTask(tasks.find(row=>row.id===current.artifact?.task_id)!)}>
@@ -477,7 +502,7 @@ export function Studio() {
               setSplit(split?'':tabs.find(tab=>tab.id!==activeTab)?.id??'')
             }}><SplitIcon size={16}/></IconButton><IconButton label={t('最大化画布','Maximize canvas')} active={maximized}
               onClick={()=>setMaximized(!maximized)}>{maximized?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</IconButton></div>
-          <div className="editors">{workflowOpen?<Suspense fallback={<div className="editor-empty">正在加载工作流…</div>}>
+          <div className="editors">{workflowOpen?<Suspense fallback={<div className="editor-empty">{t('正在加载工作流…','Loading workflow…')}</div>}>
             <WorkflowEditor key={selected?.id} snapshot={graph?.task_id===selected?.id?graph:null} status={status}
               command={command} open={openArtifact}/></Suspense>:current&&session?<div className="editor-pane" key={current.id}>
             <Viewer tab={current} session={session.id} open={openArtifact} run={runDirect}/></div>:
@@ -485,9 +510,9 @@ export function Studio() {
               t('打开资源文件或发起分析。','Open an artifact or start an analysis.')}</p></div>}
             {!workflowOpen&&other&&other.id!==current?.id&&session&&<><div className="resize-handle" {...resizer(setSplitWidth,splitWidth,-1)}/>
               <div className="editor-pane second" style={{width:splitWidth}} key={other.id}><div className="viewer-bar">
-                <select aria-label="分屏文件" value={split} onChange={event=>setSplit(event.target.value)}>
-                  {tabs.filter(tab=>tab.id!==activeTab).map(tab=><option key={tab.id} value={tab.id}>{tab.title}</option>)}</select>
-                <IconButton label="关闭分屏" onClick={()=>setSplit('')}><X size={14}/></IconButton></div>
+                <select aria-label={t('分屏文件','Split editor file')} value={split} onChange={event=>setSplit(event.target.value)}>
+                  {tabs.filter(tab=>tab.id!==activeTab).map(tab=><option key={tab.id} value={tab.id}>{tabTitle(tab)}</option>)}</select>
+                <IconButton label={t('关闭分屏','Close split editor')} onClick={()=>setSplit('')}><X size={14}/></IconButton></div>
                 <Viewer tab={other} session={session.id} open={openArtifact} run={runDirect}/></div></>}
           </div>
           {output&&!maximized&&<><div className="resize-handle horizontal" {...resizer(setOutHeight,outHeight,-1,true)}/>
@@ -496,7 +521,7 @@ export function Studio() {
                 <button key={key} data-selected={key===output} onClick={()=>setOutput(key)}>{label}</button>)}
                 <span className="spacer"/><input aria-label="过滤日志" value={outputFilter} placeholder={t('过滤','Filter')} onChange={event=>setOutputFilter(event.target.value)}/>
                 <button onClick={()=>setOutputSince(events.at(-1)?.id??0)}>{t('清空显示','Clear view')}</button>
-                <IconButton label="关闭输出" onClick={()=>setOutput(null)}><X size={14}/></IconButton></div>
+                <IconButton label={t('关闭输出','Close output')} onClick={()=>setOutput(null)}><X size={14}/></IconButton></div>
               {output==='trace'&&!outputFilter&&outputSince===0?<TraceList events={events}/>:<pre>{logged.map(entry=>
                 [entry.type,entry.payload.name,entry.payload.error,entry.payload.delta,entry.payload.status,entry.payload.stage].filter(Boolean).join(' · '))
                   .filter(line=>line.toLowerCase().includes(outputFilter.toLowerCase())).join('\n')}</pre>}
@@ -505,10 +530,10 @@ export function Studio() {
       </main>
       {view==='work'&&(right||mobileRight)&&!maximized&&<><div className="resize-handle" {...resizer(setRightWidth,rightWidth,-1)}/><aside className="agent-panel" data-mobile-open={mobileRight} style={{width:rightWidth}}>
         <div className="pane-title"><span><Activity size={15}/> Agent</span>
-          {status&&<span className="status-pill" data-state={status}>{statusNames[status]}</span>}
-          <IconButton label="折叠 Agent 面板" onClick={()=>{setRight(false);setMobileRight(false)}}><PanelRightClose size={15}/></IconButton></div>
+          {status&&<span className="status-pill" data-state={status}>{copyName(t,statusNames,status)}</span>}
+          <IconButton label={t('折叠 Agent 面板','Collapse Agent panel')} onClick={()=>{setRight(false);setMobileRight(false)}}><PanelRightClose size={15}/></IconButton></div>
         <div className="agent-content">
-          {selected?<><div className="task-prompt"><span>{selected.provider==='workflow'?'本地工作流':selected.provider==='test'?'测试 Provider':'在线 Agent'}</span>
+          {selected?<><div className="task-prompt"><span>{selected.provider==='workflow'?t('本地工作流','Local workflow'):selected.provider==='test'?t('测试 Provider','Test provider'):t('在线 Agent','Online Agent')}</span>
             <p>{selected.prompt}</p></div>
             {reconnecting&&<p>{t('正在重连事件流…','Reconnecting to events…')}</p>}
             {isGraph&&<div className="task-controls">
@@ -527,18 +552,18 @@ export function Studio() {
                 {answer||t('正在运行…','Running…')}</Markdown></div>}
               {report&&<FileLink artifact={report}/>}</section>}
             {!!outputs.length&&<div className="agent-results">{outputs.map(event=><button key={event.id}
-              onClick={()=>setActiveTab('r'+event.id)}>{resultNames[event.payload.result!.kind]??event.payload.result!.kind}<ArrowRight size={13}/></button>)}</div>}
+              onClick={()=>setActiveTab('r'+event.id)}>{copyName(t,resultNames,event.payload.result!.kind)}<ArrowRight size={13}/></button>)}</div>}
           </>:<p className="muted">{t('上传媒体、引用文件，或选择本地工具。','Attach media, reference a file or select a local tool.')}</p>}
         </div>
         {current?.artifact&&!pending.some(item=>item.id===current.artifact?.id)&&<button className="reference-button"
           onClick={()=>setPending(rows=>[...rows,current.artifact!])}><Paperclip size={14}/>{t('引用当前文件','Reference current file')}</button>}
-        {error&&<div role="alert" className="error-banner"><CircleAlert size={15}/>{error}<IconButton label="关闭错误提示" onClick={()=>setError('')}><X size={13}/></IconButton></div>}
+        {error&&<div role="alert" className="error-banner"><CircleAlert size={15}/>{error}<IconButton label={t('关闭错误提示','Dismiss error')} onClick={()=>setError('')}><X size={13}/></IconButton></div>}
         {composer}
       </aside></>}
     </div>
     <footer className="statusbar">
       <span className={'dot '+(system?'ok':'')}/>{system?t('引擎在线','Engine online'):t('正在连接','Connecting')}
-      {testMode&&<span className="status-test">测试 Provider</span>}<span className="spacer"/>
+      {testMode&&<span className="status-test">{t('测试 Provider','Test provider')}</span>}<span className="spacer"/>
       <button onClick={()=>setOutput(output?null:'trace')}><Terminal size={13}/> {t('输出','Output')}</button>
       <button onClick={()=>setView('models')}><Cpu size={13}/> {system?.detector.selected_device.toUpperCase()??'—'}</button>
       {current?.artifact&&<span className="status-file" title={current.artifact.name}>
@@ -546,17 +571,17 @@ export function Studio() {
       <span>v0.4</span>
     </footer>
     {preview&&<div className="palette-overlay" onMouseDown={()=>setPreview(null)}>
-      <section className="sample-dialog" role="dialog" aria-modal="true" aria-label={preview.title} onMouseDown={event=>event.stopPropagation()}>
-        <div className="viewer-bar"><strong>{preview.title}</strong><span className="spacer"/>
+      <section className="sample-dialog" role="dialog" aria-modal="true" aria-label={demoTitle(preview)} onMouseDown={event=>event.stopPropagation()}>
+        <div className="viewer-bar"><strong>{demoTitle(preview)}</strong><span className="spacer"/>
           <IconButton label={t('关闭预览','Close preview')} onClick={()=>setPreview(null)}><X size={15}/></IconButton></div>
         <div className="sample-files">{preview.files.map(file=>file.name.endsWith('.mp4')?
           <video key={file.name} src={file.url} controls preload="metadata"/>:<img key={file.name} src={file.url} alt={file.name}/>)}</div>
         <button className="primary" onClick={()=>runDemo(preview)} disabled={busy||active}><Play size={14}/>{t('运行示例','Run example')}</button>
       </section></div>}
-    {palette&&<div className="palette-overlay" onMouseDown={()=>setPalette(false)}><div role="dialog" aria-label="Command palette"
+    {palette&&<div className="palette-overlay" onMouseDown={()=>setPalette(false)}><div role="dialog" aria-label={t('命令面板','Command palette')}
       className="palette" onMouseDown={event=>event.stopPropagation()}>
       <div className="viewer-bar"><Search size={16}/><input autoFocus value={filter} placeholder={t('搜索文件、会话或操作','Search files, sessions or actions')}
-        onChange={event=>setFilter(event.target.value)}/><IconButton label="关闭搜索" onClick={()=>setPalette(false)}><X size={16}/></IconButton></div>
+        onChange={event=>setFilter(event.target.value)}/><IconButton label={t('关闭搜索','Close search')} onClick={()=>setPalette(false)}><X size={16}/></IconButton></div>
       <div className="palette-list">{[{label:t('设置','Settings'),id:'settings'},{label:t('模型管理','Models'),id:'models'},
         {label:t('首页','Home'),id:'home'}].filter(item=>item.label.toLowerCase().includes(filter.toLowerCase())).map(item=>
         <button key={item.id} onClick={()=>{setView(item.id);setPalette(false);setFilter('')}}>{item.label}</button>)}
@@ -577,5 +602,5 @@ export function Studio() {
         {sessions.filter(row=>row.title.toLowerCase().includes(filter.toLowerCase())).slice(0,30).map(row=><button key={row.id}
           onClick={()=>{selectSession(row);setPalette(false);setFilter('')}}><Boxes size={15}/>{row.title}</button>)}</div>
     </div></div>}
-  </div>
+  </div></LocaleContext.Provider>
 }

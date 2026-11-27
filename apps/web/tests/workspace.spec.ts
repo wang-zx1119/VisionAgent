@@ -1,6 +1,12 @@
 import { resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('va.locale')===null) localStorage.setItem('va.locale', JSON.stringify('zh'))
+  })
+})
+
 const screen = (name:string) => resolve(import.meta.dirname,'../../../var/step4-screens',name+'.png')
 const screenshot = (page:Page,name:string) => page.screenshot({path:screen(name)})
 const completed = (page:Page) => expect(page.locator('.status-pill')).toHaveText('已完成',{timeout:160_000})
@@ -35,7 +41,7 @@ test('home themes, settings, models, folding and search', async ({page})=>{
   await page.getByRole('button',{name:'切换资源管理器'}).click()
   await expect(page.locator('.explorer-panel')).toHaveCount(0)
   await page.keyboard.press('Control+k')
-  await expect(page.getByRole('dialog',{name:'Command palette'})).toBeVisible()
+  await expect(page.getByRole('dialog',{name:'命令面板'})).toBeVisible()
   await page.keyboard.press('Escape')
   await page.setViewportSize({width:860,height:720})
   await page.getByRole('button',{name:'首页',exact:true}).click()

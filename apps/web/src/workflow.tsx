@@ -1,23 +1,30 @@
+import { useCopy } from './locale'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Background, Controls, Handle, Position, ReactFlow, type Edge, type Node, type NodeProps, type ReactFlowInstance } from '@xyflow/react'
 import { Check, CircleAlert, Clock3, Cpu, GitBranch, LoaderCircle, Minus, X } from 'lucide-react'
 import type { Artifact, GraphSnapshot, PlanNode } from './api'
 import '@xyflow/react/dist/style.css'
 
-const states: Record<string, string> = {
-  pending:'待执行', ready:'就绪', running:'运行中', completed:'已完成', failed:'失败',
-  skipped:'已跳过', cancelled:'已取消', invalidated:'等待重跑', retrying:'重试中',
+function useNodeStatus() {
+  const t=useCopy()
+  const states:Record<string,string>={
+    pending:t('待执行','Pending'),ready:t('就绪','Ready'),running:t('运行中','Running'),
+    completed:t('已完成','Completed'),failed:t('失败','Failed'),skipped:t('已跳过','Skipped'),
+    cancelled:t('已取消','Cancelled'),invalidated:t('等待重跑','Awaiting retry'),retrying:t('重试中','Retrying'),
+  }
+  return (state:string)=>states[state]??state
 }
 
 type FlowNode = Node<{node:PlanNode; state:string; elapsed?:number}, 'analysis'>
 
 function AnalysisNode({data, selected}:NodeProps<FlowNode>) {
+  const stateLabel=useNodeStatus()
   const {node, state, elapsed} = data
   const Icon = state==='completed'?Check:state==='failed'?CircleAlert:state==='running'?LoaderCircle:
     state==='skipped'?Minus:state==='cancelled'?X:Clock3
   return <div className="analysis-node" data-selected={selected} data-state={state}>
     {!!node.dependencies.length&&<Handle type="target" position={Position.Left}/>}
-    <div className="analysis-node-state"><Icon size={14}/>{states[state]??state}</div>
+    <div className="analysis-node-state"><Icon size={14}/>{stateLabel(state)}</div>
     <strong>{node.id}</strong><span>{node.tool}</span>
     {elapsed!==undefined&&<small>{Math.round(elapsed)} ms</small>}
     <Handle type="source" position={Position.Right}/>
@@ -60,6 +67,8 @@ function layout(nodes:PlanNode[], checkpoint:GraphSnapshot, selected:string) {
 export default function WorkflowEditor({snapshot, status, command, open}:{
   snapshot:GraphSnapshot|null;status?:string;command:(path:string)=>void;open:(artifact:Artifact)=>void
 }) {
+  const t=useCopy()
+  const stateLabel=useNodeStatus()
   const [version,setVersion]=useState<number>()
   const [selected,setSelected]=useState('')
   const container=useRef<HTMLDivElement>(null)
@@ -85,16 +94,16 @@ export default function WorkflowEditor({snapshot, status, command, open}:{
     observer.observe(container.current)
     return()=>{observer.disconnect();cancelAnimationFrame(frame)}
   },[flow,record?.version])
-  if(!record||!graph)return <div className="editor-empty"><GitBranch size={29}/><p>等待任务生成工作流</p></div>
+  if(!record||!graph)return <div className="editor-empty"><GitBranch size={29}/><p>{t('等待任务生成工作流','Run a task to see its workflow')}</p></div>
   const node=record.plan.nodes.find(item=>item.id===selected)
   const outcome=(current?snapshot?.nodes[selected]:snapshot?.history[selected]?.slice().reverse().find(row=>row.version<=record.version))
   const state=outcome?.state??'pending'
   const active=status==='running'||status==='pending'
   const findings=outcome?.payload.verification?.findings??[]
-  return <section className="workflow-editor" aria-label="工作流编辑器">
+  return <section className="workflow-editor" aria-label={t('工作流编辑器','Workflow Editor')}>
     <div className="viewer-bar workflow-bar"><GitBranch size={15}/>
-      <label>计划版本 <select aria-label="计划版本" value={version??'latest'} onChange={event=>setVersion(event.target.value==='latest'?undefined:Number(event.target.value))}>
-        <option value="latest">最新 · v{snapshot?.versions.at(-1)?.version}</option>
+      <label>{t('计划版本','Plan version')} <select aria-label={t('计划版本','Plan version')} value={version??'latest'} onChange={event=>setVersion(event.target.value==='latest'?undefined:Number(event.target.value))}>
+        <option value="latest">{t('最新','Latest')} · v{snapshot?.versions.at(-1)?.version}</option>
         {snapshot?.versions.map(item=><option key={item.version} value={item.version}>v{item.version}</option>)}
       </select></label>
       <span className="spacer"/><span>{record.plan.profile}</span>
@@ -110,29 +119,29 @@ export default function WorkflowEditor({snapshot, status, command, open}:{
         </ReactFlow>
       </div>
       {node&&<aside className="node-inspector">
-        <div><strong>{node.id}</strong><button className="icon-button" aria-label="关闭节点详情" onClick={()=>setSelected('')}><X size={15}/></button></div>
-        <p>{node.tool} · {states[state]}</p>
+        <div><strong>{node.id}</strong><button className="icon-button" aria-label={t('关闭节点详情','Close node details')} onClick={()=>setSelected('')}><X size={15}/></button></div>
+        <p>{node.tool} · {stateLabel(state)}</p>
         <p><Cpu size={13}/> {node.model??node.resources} · {node.timeout} s</p>
         {outcome?.payload.error&&<p className="error-text">{outcome.payload.error}</p>}
         {outcome?.payload.reason&&<p>{outcome.payload.reason}</p>}
-        {outcome?.payload.reused&&<p>复用当前会话的产物</p>}
-        {outcome?.payload.verification&&<details open><summary>校验</summary>
-          {findings.length?findings.map(item=><p key={item.code}>{item.detail}</p>):<p>已通过检查</p>}
+        {outcome?.payload.reused&&<p>{t('复用当前会话的产物','Reused an artifact from this session')}</p>}
+        {outcome?.payload.verification&&<details open><summary>{t('校验','Verification')}</summary>
+          {findings.length?findings.map(item=><p key={item.code}>{item.detail}</p>):<p>{t('已通过检查','Checks passed')}</p>}
         </details>}
-        {!!outcome?.payload.inputs?.length&&<details><summary>输入文件</summary>
+        {!!outcome?.payload.inputs?.length&&<details><summary>{t('输入文件','Inputs')}</summary>
           {outcome.payload.inputs.map(asset=><button className="tree-row" key={asset.id} onClick={()=>open(asset)}>{asset.name}</button>)}
         </details>}
-        {!!outcome?.payload.result?.artifacts.length&&<details open><summary>输出文件</summary>
+        {!!outcome?.payload.result?.artifacts.length&&<details open><summary>{t('输出文件','Outputs')}</summary>
           {outcome.payload.result.artifacts.map(asset=><button className="tree-row" key={asset.id} onClick={()=>open(asset)}>{asset.name}</button>)}
         </details>}
-        {outcome?.payload.timings&&<details><summary>阶段耗时</summary>
+        {outcome?.payload.timings&&<details><summary>{t('阶段耗时','Stage timings')}</summary>
           {Object.entries(outcome.payload.timings).map(([stage,time])=><p key={stage}>{stage.replace('_ms','')} · {time.toFixed(2)} ms</p>)}
         </details>}
-        <details><summary>输入参数</summary><pre>{JSON.stringify(node.parameters,null,2)}</pre></details>
-        <details><summary>节点历史</summary>{snapshot?.history[node.id]?.map(item=><p key={item.seq}>v{item.version} · {states[item.state]}</p>)}</details>
+        <details><summary>{t('输入参数','Arguments')}</summary><pre>{JSON.stringify(node.parameters,null,2)}</pre></details>
+        <details><summary>{t('节点历史','Node history')}</summary>{snapshot?.history[node.id]?.map(item=><p key={item.seq}>v{item.version} · {stateLabel(item.state)}</p>)}</details>
         {current&&(active?<button className="secondary" disabled={!['pending','running','ready','retrying'].includes(state)}
-          onClick={()=>command('/nodes/'+node.id+'/cancel')}>取消节点</button>:
-          <button className="secondary" onClick={()=>command('/nodes/'+node.id+'/retry')}>重跑节点及下游</button>)}
+          onClick={()=>command('/nodes/'+node.id+'/cancel')}>{t('取消节点','Cancel node')}</button>:
+          <button className="secondary" onClick={()=>command('/nodes/'+node.id+'/retry')}>{t('重跑节点及下游','Rerun node and downstream steps')}</button>)}
       </aside>}
     </div>
   </section>

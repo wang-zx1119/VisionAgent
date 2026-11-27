@@ -261,10 +261,15 @@ class Execution:
         if not self.results and any(node["state"] == "cancelled" for node in checkpoint.values()):
             self.store.transition(self.ident, "cancelled")
             return
-        answer = report(self.results, checkpoint)
+        locale = self.dispatch.get("locale", "zh")
+        answer = report(self.results, checkpoint, locale)
         if review:
             verdict = {"supported": "证据支持", "uncertain": "证据不足", "incomplete": "缺少必要结果"}[review.verdict]
-            answer += f"\n\n语义核验 · {verdict}\n\n{review.reason}"
+            heading = "语义核验"
+            if locale == "en":
+                heading = "Semantic verification"
+                verdict = {"supported": "Supported", "uncertain": "Uncertain", "incomplete": "Incomplete"}[review.verdict]
+            answer += f"\n\n{heading} · {verdict}\n\n{review.reason}"
         if self.online and self.engine.settings.llm.deepseek:
             answer = self.summarize() + "\n\n" + answer
         artifact = self.store.put(self.session, self.ident, "analysis-report.md", "text/plain", "report",
@@ -291,15 +296,16 @@ class Execution:
                         for node, data in facts.items()
                     }}, ensure_ascii=False)}]
         endpoint = self.engine.settings.llm.model_copy(update={"thinking": False})
+        fallback = "Tool results are ready." if self.dispatch.get("locale") == "en" else "已生成工具结果。"
         try:
             with usage_scope(self.ident, self.case_id), request_budget(self.budget_request):
                 turn = self.engine.runtime.compatible(endpoint).complete(
                     messages, [], lambda text: self.emit("text", {"delta": text}), self.check)
             self.emit("usage", {"stage": "grounded_summary", **turn.usage})
-            return turn.text.strip() or "已生成工具结果。"
+            return turn.text.strip() or fallback
         except ProviderError as error:
             self.emit("planning_error", {"stage": "grounded_summary", "error": str(error)})
-            return "已生成工具结果。"
+            return fallback
 
     def semantic_review(self):
         cfg = self.engine.settings

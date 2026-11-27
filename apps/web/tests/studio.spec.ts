@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 const fixture = (file: string) => resolve(import.meta.dirname, '../../../examples', file)
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('va.locale', JSON.stringify('zh')))
   await page.goto('/')
   await expect(page.getByText('引擎在线')).toBeVisible()
   await expect(page.getByText('测试 Provider', { exact: true }).first()).toBeVisible()

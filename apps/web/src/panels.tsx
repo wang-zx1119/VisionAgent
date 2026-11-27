@@ -3,7 +3,7 @@ import { Check, DownloadCloud, HardDrive, Play, Settings2, XCircle } from 'lucid
 import { api, json } from './api'
 
 export type Theme = 'system' | 'light' | 'dark'
-export type Locale = 'zh' | 'en'
+import type { Locale } from './locale'
 type Connection = { base_url:string;model:string;has_key:boolean;api_key?:string;
   input_rate:number|null;output_rate:number|null;clear_key?:boolean;thinking?:boolean }
 type Preferences = { llm:Connection;vlm:Connection;device:string;cloud_images:boolean;
@@ -44,7 +44,7 @@ export function PreferencesPanel({theme,setTheme,locale,setLocale,refresh}: {
         <option value="system">{t('跟随系统','System')}</option><option value="light">{t('浅色','Light')}</option>
         <option value="dark">{t('深色','Dark')}</option></select></label>
       <label>{t('语言','Language')}<select aria-label={t('语言','Language')} value={locale} onChange={event=>setLocale(event.target.value as Locale)}>
-        <option value="zh">简体中文</option><option value="en">English</option></select></label>
+        <option value="en">English</option><option value="zh">简体中文</option></select></label>
     </div></section>
     {settings&&<form onSubmit={save}>
       {(['llm','vlm'] as const).map(name=><section key={name}>

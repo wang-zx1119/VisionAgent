@@ -232,8 +232,11 @@ class TestProvider:
         feedback = [json.loads(message["content"]) for message in messages if message["role"] == "tool"]
         scenario = {
             "识别并统计图片中的所有物体": "detect",
+            "Detect and count all objects in the image": "detect",
             "只检测图片中的人物": "person",
+            "Detect only people in the image": "person",
             "提取视频第 1 秒的画面并检测物体": "video",
+            "Extract the frame at 1 second and detect objects": "video",
             "测试无效参数": "invalid",
             "读取媒体信息": "metadata",
             "缩放至 320 像素宽": "transform",

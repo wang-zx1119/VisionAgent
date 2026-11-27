@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BarChart3, Download } from 'lucide-react'
 import { api } from './api'
-import type { Locale } from './panels'
+import type { Locale } from './locale'
 
 type Row = {
   id:string; group:string; samples:number; passed?:number; p50_ms?:number|null;

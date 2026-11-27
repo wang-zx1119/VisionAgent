@@ -2,6 +2,12 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('va.locale')===null) localStorage.setItem('va.locale', JSON.stringify('zh'))
+  })
+})
+
 const shots=resolve(import.meta.dirname,'../../../var/step4-screens')
 const capture=(page:Page,name:string)=>page.screenshot({path:resolve(shots,name+'.png')})
 

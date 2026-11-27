@@ -52,6 +52,7 @@ class TaskInput(BaseModel):
     profile: PROFILE = "balanced"
     priority: int = Field(default=0, ge=-5, le=5)
     agent: bool = False
+    locale: Literal["en", "zh"] | None = None
     benchmark_case: str | None = Field(default=None, pattern=r'^[a-z][a-z0-9_-]{0,47}$')
     verify_policy: Literal['full', 'vision-only', 'schema'] = 'full'
 
@@ -227,6 +228,8 @@ def create_app(settings: Settings | None = None, *, serve_web: bool = True) -> F
         if any(store.artifact(session_id, ident) is None for ident in body.input_ids):
             raise HTTPException(422, "Task references must belong to this session.")
         dispatch = {"profile": body.profile, "priority": body.priority}
+        if body.locale:
+            dispatch["locale"] = body.locale
         if body.benchmark_case:
             dispatch["benchmark_case"] = body.benchmark_case
         if body.verify_policy != "full":

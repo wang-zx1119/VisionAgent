@@ -1,6 +1,12 @@
 import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('va.locale')===null) localStorage.setItem('va.locale', JSON.stringify('zh'))
+  })
+})
+
 test('benchmark viewer loads measured rows and downloads a scoped report', async ({ page, request }) => {
   const response = await request.get('/api/benchmarks')
   expect(response.ok()).toBeTruthy()

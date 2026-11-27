@@ -216,11 +216,14 @@ class Graph:
         return plan
 
 
-def report(summary, states):
+def report(summary, states, locale="zh"):
+    def text(zh, en):
+        return en if locale == "en" else zh
+
     translations = {
-        "counts": "类别统计", "tracks": "轨迹", "crossings": "跨线次数", "point_count": "点数",
-        "registered_images": "注册视图", "anomalies": "异常样本", "annotations": "标注数",
-        "format": "导出格式", "scale": "尺度", "units": "单位",
+        "counts": text("类别统计", "Counts"), "tracks": text("轨迹", "Tracks"), "crossings": text("跨线次数", "Crossings"), "point_count": text("点数", "Points"),
+        "registered_images": text("注册视图", "Registered views"), "anomalies": text("异常样本", "Anomalies"), "annotations": text("标注数", "Annotations"),
+        "format": text("导出格式", "Export format"), "scale": text("尺度", "Scale"), "units": text("单位", "Units"),
     }
     lines = []
     for node, result in summary.items():
@@ -230,14 +233,17 @@ def report(summary, states):
                 continue
             value = result["data"][key]
             if isinstance(value, dict):
-                value = "、".join(f"{name} × {count}" for name, count in value.items())
+                value = text("、", ", ").join(f"{name} × {count}" for name, count in value.items())
             rows.append(f"{label} {value}")
         if result["data"].get("objects"):
             objects = sorted(result["data"]["objects"], key=lambda item: -item["depth"]["median"])
-            rows.append("由近至远 " + " → ".join(item["label"] for item in objects))
+            rows.append(text("由近至远 ", "Nearest to farthest ") + " → ".join(item["label"] for item in objects))
         if rows:
             lines.append(f"- **{node}** · " + " · ".join(rows))
     for node, state in states.items():
         if state["state"] in {"skipped", "cancelled"}:
-            lines.append(f"- **{node}** · {'已跳过' if state['state'] == 'skipped' else '已取消'}")
-    return "已执行的视觉分析\n\n" + ("\n".join(lines) if lines else "请在工作区查看本次任务的产物和节点详情。")
+            status = text("已跳过", "Skipped") if state["state"] == "skipped" else text("已取消", "Cancelled")
+            lines.append(f"- **{node}** · {status}")
+    title = text("已执行的视觉分析", "Completed visual analysis")
+    empty = text("请在工作区查看本次任务的产物和节点详情。", "See the workspace for artifacts and node details.")
+    return title + "\n\n" + ("\n".join(lines) if lines else empty)
