@@ -1,0 +1,142 @@
+{
+  "segment_instances": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 9508.93,
+      "inference_ms": 1461.7,
+      "peak_vram_mb": 434.82,
+      "peak_reserved_mb": 556.0,
+      "counts": {
+        "object": 1
+      },
+      "status": "completed",
+      "error": null,
+      "instances_count": 1
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 75.71,
+      "peak_vram_mb": 434.95,
+      "peak_reserved_mb": 556.0,
+      "counts": {
+        "object": 1
+      },
+      "status": "completed",
+      "error": null,
+      "instances_count": 1
+    }
+  ],
+  "estimate_depth": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 568.14,
+      "inference_ms": 230.7,
+      "peak_vram_mb": 472.17,
+      "peak_reserved_mb": 594.0,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 140.41,
+      "peak_vram_mb": 469.78,
+      "peak_reserved_mb": 594.0,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "estimate_camera_geometry": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "moge2",
+      "version": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 3657.88,
+      "inference_ms": 679.85,
+      "peak_vram_mb": 1034.03,
+      "peak_reserved_mb": 1094.0,
+      "scale": "learned_metric_estimate",
+      "point_count": 115200,
+      "valid_pixels": 460800,
+      "intrinsics_normalized": [
+        [
+          0.7818358540534973,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.5636717081069946,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "completed",
+      "error": null
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "moge2",
+      "version": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+      "precision": "mixed-fp16",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 341.84,
+      "peak_vram_mb": 1034.03,
+      "peak_reserved_mb": 1094.0,
+      "scale": "learned_metric_estimate",
+      "point_count": 115200,
+      "valid_pixels": 460800,
+      "intrinsics_normalized": [
+        [
+          0.7818358540534973,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.5636717081069946,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "completed",
+      "error": null
+    }
+  ]
+}

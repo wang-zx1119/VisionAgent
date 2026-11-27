@@ -1,0 +1,17 @@
+# VisionAgent-Bench methodology
+
+The pinned case catalog defines 60 distinct tasks with inputs, instructions, categories, splits, required output types and fact predicates. The seed is 82661. The online pilot used the eight preselected cases. The fault and follow-up scripts log the injected input separately. Coverage is reported with explicit denominators. [Case catalog](../benchmarks/cases/visionagent-v1.json)
+
+A scored local result requires a committed plan, relevant completed steps, expected tool family, measured facts and retrievable artifacts as applicable. For detection, SSDLite, RT-DETR and Grounding DINO are valid alternatives. For nearest-object point clouds, completion requires three object results plus the scene file. VLM-only is compared on shared facts when defined, and its task denominator excludes PLY, mask and dataset delivery. The VLM answers and deterministic fact checks are separate.
+
+- System comparisons reuse the same prepared files and randomized task order. Each run uploads fresh session-scoped media to avoid output result cache hits. End-to-end time is submission through SSE terminal event. Queue wait, inference, verification and artifact I/O are recorded independently. GPU host dispatch can overlap kernel work.
+- MobileNetV3 variants use identical FP32 tensors, ten warmups and 30 repetitions. TensorFloat-32 is disabled on both CUDA backends. The ORT trace counts CUDA kernels and the device-bound variant uses explicit I/O Binding.
+- COCO uses 100 fixed val2017 image IDs from the official annotations. AP and recall use COCOeval. Count MAE sums per-image absolute category count errors at threshold 0.30. The open-vocabulary runs use the same fixed eight prompts without per-image ground-truth hints.
+- Middlebury uses three reference images and their official disparity and calibration. Convert valid disparity to inverse metric depth with `(disparity + doffs) / (focal_px × baseline_m)`. Fit an affine inverse-depth alignment on 20% of valid pixels and evaluate on the disjoint 80%. This is per-image scale alignment, with no claim of metric depth without calibration.
+- Failures, missing media and unsupported comparisons remain in the raw evidence. Small pilot and depth samples are descriptive. API tests ran with the available desktop and network load.
+
+Reproduce from the project root using the commands listed in [Benchmark results](BENCHMARK_RESULTS.md). [COCO download catalog](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/download.htm) · [Middlebury calibration and data](https://vision.middlebury.edu/stereo/data/scenes2014/)
+
+## Added dataset protocols
+
+LVIS samples eight positive and eight explicitly negative cases per class for four non-COCO prompts using seed 82661. The annotation API retains verified negatives and non-exhaustive category flags. The fixed prompts are identical for all 64 images. MOT17 uses the first 120 original-timeline frames of the 14 FPS `MOT17-05-DPM` clip and TrackEval's pedestrian preprocessing and metrics. The camera is moving. Application cross-line events remain separate from the official identity metrics. South Building downloads only the five selected JPEG zip members by byte range, stores their digests, and runs the normal CPU SfM workflow. [LVIS API](https://github.com/lvis-dataset/lvis-api) · [MOT17](https://motchallenge.net/data/MOT17/) · [TrackEval](https://github.com/JonathonLuiten/TrackEval) · [COLMAP samples](https://colmap.github.io/datasets.html)

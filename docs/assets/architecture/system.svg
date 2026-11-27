@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="556" viewBox="0 0 1100 556" role="img" aria-labelledby="a b">
+<title id="a">VisionAgent system architecture</title><desc id="b">Studio and API call a DAG runtime. Planner and verifier can use DeepSeek. Resource lanes invoke local vision tools and persist artifacts and checkpoints to disk.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#5d82a6"/></marker></defs>
+<rect width="1100" height="556" rx="16" fill="#f7f4ee"/>
+<text x="46" y="60" fill="#262521" font-family="Georgia, serif" font-size="35">From a task to verified artifacts</text>
+<text x="48" y="87" fill="#6e6a63" font-family="Arial, sans-serif" font-size="15">Local execution with an optional online planner and vision review</text>
+<g font-family="Arial, sans-serif">
+<g transform="translate(48 116)">
+  <rect width="283" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">INTERFACE</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">Porcelain Studio</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Media · views · workflow graph</text>
+</g>
+<g transform="translate(402 116)">
+  <rect width="290" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">CONTROL PLANE</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">FastAPI + SSE</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Session-scoped uploads and events</text>
+</g>
+<g transform="translate(761 116)">
+  <rect width="290" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">MODEL API</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">DeepSeek Flash</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Planning · synthesis · semantic review</text>
+</g>
+<g transform="translate(48 269)">
+  <rect width="283" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">STATE</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">SQLite + artifacts</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Versioned plans · verified checkpoints</text>
+</g>
+<g transform="translate(402 269)">
+  <rect width="290" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">EXECUTION</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">Typed DAG runtime</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Planner · verifier · local replan</text>
+</g>
+<g transform="translate(761 269)">
+  <rect width="290" height="108" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">CAPACITY</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">Resource scheduler</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">CPU · GPU · API lanes</text>
+</g>
+<g transform="translate(402 420)">
+  <rect width="290" height="96" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">EXTENSION</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">Vision registry and MCP</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Typed tools and reusable models</text>
+</g>
+<g transform="translate(761 420)">
+  <rect width="290" height="96" rx="12" fill="#fbfaf7" stroke="#dedad2"/>
+  <text x="20" y="30" fill="#4a6f92" font-size="13" font-weight="700">INFERENCE</text>
+  <text x="20" y="59" fill="#262521" font-size="20" font-weight="700">PyTorch + ONNX Runtime</text>
+  <text x="20" y="81" fill="#6e6a63" font-size="13">Detection · depth · SfM · tracking</text>
+</g>
+</g>
+<g stroke="#5d82a6" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M331 170H402"/><path d="M547 224V269"/><path d="M402 324H331"/><path d="M692 324H761"/>
+<path d="M906 377V420"/><path d="M692 469H761"/><path d="M547 377V420"/>
+<path d="M692 295H718V190H761"/>
+</g>
+</svg>

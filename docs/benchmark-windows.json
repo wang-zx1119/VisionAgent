@@ -1,0 +1,108 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  },
+  "model_input_dimensions": [
+    320,
+    320
+  ],
+  "results": {
+    "cpu": {
+      "first_forward_ms": 88.09,
+      "warm_samples_ms": [
+        62.34,
+        57.76,
+        55.91
+      ],
+      "width": 960,
+      "height": 480,
+      "coordinates": "xyxy_pixels_top_left",
+      "model": "ssdlite320-mobilenet-v3-large-coco",
+      "version": "COCO_V1 / torchvision 0.25.0+cu128",
+      "device": "cpu",
+      "inference_ms": 55.91,
+      "peak_vram_mb": null,
+      "detections": [
+        {
+          "instance_id": 1,
+          "label": "person",
+          "confidence": 0.6308098435401917,
+          "box": [
+            20.32638931274414,
+            6.231880187988281,
+            351.6827087402344,
+            480.0
+          ],
+          "mask_artifact_id": null
+        },
+        {
+          "instance_id": 2,
+          "label": "cat",
+          "confidence": 0.4456901550292969,
+          "box": [
+            448.962646484375,
+            1.8940887451171875,
+            960.0,
+            479.53594970703125
+          ],
+          "mask_artifact_id": null
+        }
+      ]
+    },
+    "cuda-low": {
+      "first_forward_ms": 770.79,
+      "warm_samples_ms": [
+        46.53,
+        53.25,
+        41.71
+      ],
+      "width": 960,
+      "height": 480,
+      "coordinates": "xyxy_pixels_top_left",
+      "model": "ssdlite320-mobilenet-v3-large-coco",
+      "version": "COCO_V1 / torchvision 0.25.0+cu128",
+      "device": "cuda:0",
+      "inference_ms": 41.71,
+      "peak_vram_mb": 51.5,
+      "detections": [
+        {
+          "instance_id": 1,
+          "label": "person",
+          "confidence": 0.6334750652313232,
+          "box": [
+            20.326766967773438,
+            6.238861083984375,
+            351.6653137207031,
+            480.0
+          ],
+          "mask_artifact_id": null
+        },
+        {
+          "instance_id": 2,
+          "label": "cat",
+          "confidence": 0.4428551197052002,
+          "box": [
+            448.94085693359375,
+            1.9210281372070312,
+            960.0,
+            479.5318908691406
+          ],
+          "mask_artifact_id": null
+        }
+      ]
+    }
+  }
+}

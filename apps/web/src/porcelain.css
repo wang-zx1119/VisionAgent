@@ -1,0 +1,104 @@
+/* Porcelain tokens shared by the shell, editors and workflow canvas. */
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --base: #f7f4ee;
+  --layer: #fbfaf7;
+  --panel: #f1eee8;
+  --hover: #f4f1eb;
+  --border: #dedad2;
+  --border-strong: #c9c5bd;
+  --ink: #262521;
+  --muted: #6e6a63;
+  --mineral-300: #a9c0d8;
+  --mineral-500: #5d82a6;
+  --mineral-600: #4a6f92;
+  --accent: var(--mineral-600);
+  --active: #e0e8f0;
+  --good-base: #6e8b74;
+  --good: #43624b;
+  --bad: #a3383e;
+  --warn: #76591d;
+  --canvas: #ece8e0;
+  --field: var(--layer);
+  --button-fg: #fff;
+  --button-bg: var(--mineral-600);
+  --font-ui: 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-display: Newsreader, 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-popup: 0 12px 38px #26252126;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --base: #292a28;
+  --layer: #333633;
+  --panel: #232523;
+  --hover: #303330;
+  --border: #454943;
+  --border-strong: #697067;
+  --ink: #e9e7e1;
+  --muted: #b1b4ae;
+  --accent: #94b9db;
+  --active: #36434a;
+  --good-base: #7eaa91;
+  --good: #a0c5af;
+  --bad: #efa2a7;
+  --warn: #e7c887;
+  --canvas: #20221f;
+  --button-fg: #1f272d;
+  --button-bg: #94b9db;
+  --shadow-popup: 0 12px 38px #15161366;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme=system] {
+    color-scheme: dark;
+    --base: #292a28;
+    --layer: #333633;
+    --panel: #232523;
+    --hover: #303330;
+    --border: #454943;
+    --border-strong: #697067;
+    --ink: #e9e7e1;
+    --muted: #b1b4ae;
+    --accent: #94b9db;
+    --active: #36434a;
+    --good-base: #7eaa91;
+    --good: #a0c5af;
+    --bad: #efa2a7;
+    --warn: #e7c887;
+    --canvas: #20221f;
+    --button-fg: #1f272d;
+    --button-bg: #94b9db;
+    --shadow-popup: 0 12px 38px #15161366;
+  }
+}

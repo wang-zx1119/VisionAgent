@@ -1,0 +1,60 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cpu",
+    "cuda": false,
+    "cuda_runtime": null,
+    "gpus": []
+  },
+  "model_input_dimensions": [
+    320,
+    320
+  ],
+  "results": {
+    "cpu": {
+      "first_forward_ms": 59.08,
+      "warm_samples_ms": [
+        48.19,
+        59.22,
+        46.87
+      ],
+      "width": 960,
+      "height": 480,
+      "coordinates": "xyxy_pixels_top_left",
+      "model": "ssdlite320-mobilenet-v3-large-coco",
+      "version": "COCO_V1 / torchvision 0.25.0+cpu",
+      "device": "cpu",
+      "inference_ms": 46.87,
+      "peak_vram_mb": null,
+      "detections": [
+        {
+          "instance_id": 1,
+          "label": "person",
+          "confidence": 0.6308098435401917,
+          "box": [
+            20.32638931274414,
+            6.231880187988281,
+            351.6827087402344,
+            480.0
+          ],
+          "mask_artifact_id": null
+        },
+        {
+          "instance_id": 2,
+          "label": "cat",
+          "confidence": 0.4456901550292969,
+          "box": [
+            448.962646484375,
+            1.8940887451171875,
+            960.0,
+            479.53594970703125
+          ],
+          "mask_artifact_id": null
+        }
+      ]
+    }
+  }
+}

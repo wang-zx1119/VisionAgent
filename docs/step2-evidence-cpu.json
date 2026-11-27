@@ -1,0 +1,62 @@
+{
+  "estimate_depth": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "fp32",
+      "device": "cpu",
+      "load_ms": 5404.47,
+      "inference_ms": 2024.37,
+      "peak_vram_mb": null,
+      "peak_reserved_mb": null,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "fp32",
+      "device": "cpu",
+      "load_ms": 0,
+      "inference_ms": 2238.92,
+      "peak_vram_mb": null,
+      "peak_reserved_mb": null,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "classify_image": [
+    {
+      "model": "mobilenet",
+      "version": "IMAGENET1K_V1",
+      "precision": "fp32",
+      "device": "cpu",
+      "load_ms": 120.59,
+      "inference_ms": 39.67,
+      "peak_vram_mb": null,
+      "peak_reserved_mb": null,
+      "status": "completed",
+      "error": null,
+      "predictions_count": 5
+    },
+    {
+      "model": "mobilenet",
+      "version": "IMAGENET1K_V1",
+      "precision": "fp32",
+      "device": "cpu",
+      "load_ms": 0,
+      "inference_ms": 16.02,
+      "peak_vram_mb": null,
+      "peak_reserved_mb": null,
+      "status": "completed",
+      "error": null,
+      "predictions_count": 5
+    }
+  ]
+}

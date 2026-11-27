@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "first_status": "completed",
+  "first_depth_nodes": 1,
+  "second_status": "completed",
+  "repeated_depth_nodes": 0,
+  "cloud_nodes": 1,
+  "used_prior_depth": true,
+  "point_count": 117691,
+  "repair_status": "completed",
+  "repair_versions": 2,
+  "repair_error": null,
+  "injected_invalid_crop": true,
+  "tool_errors": [
+    "Crop must be inside the source image."
+  ]
+}

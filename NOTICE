@@ -1,0 +1,6 @@
+VisionAgent
+Copyright 2026 The VisionAgent contributors
+
+VisionAgent-owned source is distributed under the Apache License, Version 2.0.
+See THIRD_PARTY_NOTICES.md for upstream software, model, font and media attribution.
+The predecessor project's MIT attribution is preserved in third_party/clip-faiss.LICENSE.

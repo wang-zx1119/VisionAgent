@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "name": "VisionAgent-Bench",
+  "case_count": 60,
+  "seed": 82661,
+  "rows": [
+    {
+      "id": "video-semantics",
+      "mode": "full",
+      "category": "video",
+      "split": "pilot",
+      "latency_ms": 15949.34,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 5,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata",
+        "extract_frame",
+        "sample_video",
+        "detect_objects",
+        "summarize_video"
+      ],
+      "semantic_checked": true,
+      "node_timings": {
+        "meta": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 15.941,
+          "verification_ms": 0.045
+        },
+        "frame_early": {
+          "artifact_validation_ms": 16.103,
+          "artifact_write_ms": 0.934,
+          "tool_ms": 167.517,
+          "verification_ms": 9.006
+        },
+        "frames": {
+          "artifact_validation_ms": 19.997,
+          "artifact_write_ms": 2.89,
+          "tool_ms": 1783.669,
+          "verification_ms": 63.483
+        },
+        "detect_early": {
+          "artifact_validation_ms": 27.314,
+          "artifact_write_ms": 0.967,
+          "tool_ms": 3249.596,
+          "verification_ms": 15.277
+        },
+        "summary": {
+          "artifact_validation_ms": 9.761,
+          "artifact_write_ms": 1.918,
+          "tool_ms": 2700.432,
+          "verification_ms": 44.426
+        }
+      },
+      "usage": [
+        {
+          "stage": "planner",
+          "prompt_tokens": 6543,
+          "completion_tokens": 565,
+          "total_tokens": 7108,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 6543,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.017606,
+          "estimated_usd": null
+        },
+        {
+          "stage": "vlm",
+          "prompt_tokens": 672,
+          "completion_tokens": 216,
+          "total_tokens": 888,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 672,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.003072,
+          "estimated_usd": null
+        },
+        {
+          "stage": "semantic_verifier",
+          "prompt_tokens": 623,
+          "completion_tokens": 164,
+          "total_tokens": 787,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 495,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.00230712,
+          "estimated_usd": null
+        },
+        {
+          "stage": "grounded_summary",
+          "prompt_tokens": 426,
+          "completion_tokens": 140,
+          "total_tokens": 566,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 426,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.001972,
+          "estimated_usd": null
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "full": {
+      "selected": 1,
+      "evaluated": 1,
+      "metrics": {
+        "success": {
+          "passed": 1,
+          "n": 1
+        },
+        "valid_plan": {
+          "passed": 1,
+          "n": 1
+        },
+        "tool_selection": {
+          "passed": 1,
+          "n": 1
+        },
+        "grounded": {
+          "passed": 1,
+          "n": 1
+        },
+        "artifact_complete": {
+          "passed": 1,
+          "n": 1
+        },
+        "multi_step_complete": {
+          "passed": 1,
+          "n": 1
+        },
+        "semantic_checked": {
+          "passed": 1,
+          "n": 1
+        }
+      },
+      "p50_ms": 15949.34,
+      "p95_ms": 15949.34,
+      "tokens": 9349
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  }
+}

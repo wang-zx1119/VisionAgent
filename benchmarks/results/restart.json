@@ -1,0 +1,16 @@
+{
+  "interrupted_node": "depth",
+  "startup_state": "paused",
+  "final_state": "completed",
+  "reused_node": "resize",
+  "checkpoint_unchanged": true,
+  "remaining_nodes": [
+    "depth",
+    "inspect"
+  ],
+  "versions": 1,
+  "resume_ms": 8231.43,
+  "full_task_with_upload_ms": 2621.73,
+  "resume_recomputed_nodes": 2,
+  "full_recomputed_nodes": 3
+}

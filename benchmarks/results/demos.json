@@ -1,0 +1,544 @@
+{
+  "objects": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "detect_open_vocab",
+        "kind": "detections",
+        "device": "cuda:0",
+        "model": "grounding-dino",
+        "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "precision": "fp32",
+        "inference_ms": 458.74,
+        "load_ms": 0,
+        "peak_vram_mb": 1579.19,
+        "peak_reserved_mb": 1814.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "counts": {
+          "person": 1,
+          "cat": 1
+        },
+        "total": 2
+      },
+      {
+        "tool": "segment_instances",
+        "kind": "mask",
+        "device": "cuda:0",
+        "model": "sam2",
+        "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "precision": "fp32",
+        "inference_ms": 108.63,
+        "load_ms": 0,
+        "peak_vram_mb": 1279.13,
+        "peak_reserved_mb": 1814.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "sam_image_cache_hit": false,
+        "counts": {
+          "person": 1,
+          "cat": 1
+        },
+        "total": 2,
+        "areas": [
+          89880,
+          213136
+        ]
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "detect": {
+        "state": "completed",
+        "elapsed_ms": 588.83,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "segment": {
+        "state": "completed",
+        "elapsed_ms": 325.08,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "traffic": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "track_video",
+        "kind": "video",
+        "device": "cuda:0",
+        "tracks": 1,
+        "crossings": 1,
+        "directions": {
+          "negative_to_positive": 1
+        }
+      },
+      {
+        "tool": "video_count_windows",
+        "kind": "table",
+        "directions": {
+          "negative_to_positive": 1
+        }
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "tracks": {
+        "state": "completed",
+        "elapsed_ms": 5088.57,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "counts": {
+        "state": "completed",
+        "elapsed_ms": 42.53,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "room": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "detect_open_vocab",
+        "kind": "detections",
+        "device": "cuda:0",
+        "model": "grounding-dino",
+        "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "precision": "fp32",
+        "inference_ms": 439.28,
+        "load_ms": 0,
+        "peak_vram_mb": 1778.47,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4
+      },
+      {
+        "tool": "estimate_depth",
+        "kind": "depth",
+        "device": "cuda:0",
+        "model": "depth-anything",
+        "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+        "precision": "fp32",
+        "inference_ms": 83.8,
+        "load_ms": 0,
+        "peak_vram_mb": 1151.32,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "scale": "relative_inverse_depth"
+      },
+      {
+        "tool": "segment_instances",
+        "kind": "mask",
+        "device": "cuda:0",
+        "model": "sam2",
+        "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "precision": "fp32",
+        "inference_ms": 139.97,
+        "load_ms": 0,
+        "peak_vram_mb": 1279.13,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "sam_image_cache_hit": false,
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4,
+        "areas": [
+          89114,
+          23618,
+          5534,
+          113437
+        ]
+      },
+      {
+        "tool": "make_point_cloud",
+        "kind": "point_cloud",
+        "geometry": "relative_depth_backprojection",
+        "point_count": 120827,
+        "relations": [
+          {
+            "nearer": 4,
+            "farther": 1
+          },
+          {
+            "nearer": 1,
+            "farther": 2
+          },
+          {
+            "nearer": 2,
+            "farther": 3
+          }
+        ],
+        "objects": [
+          "sofa",
+          "chair",
+          "lamp",
+          "table"
+        ]
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "detect": {
+        "state": "completed",
+        "elapsed_ms": 604.29,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "depth": {
+        "state": "completed",
+        "elapsed_ms": 529.93,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "segment": {
+        "state": "completed",
+        "elapsed_ms": 490.89,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "geometry": {
+        "state": "completed",
+        "elapsed_ms": 507.24,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "nearest": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "detect_open_vocab",
+        "kind": "detections",
+        "device": "cuda:0",
+        "model": "grounding-dino",
+        "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "precision": "fp32",
+        "inference_ms": 239.73,
+        "load_ms": 0,
+        "peak_vram_mb": 1777.41,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4
+      },
+      {
+        "tool": "estimate_depth",
+        "kind": "depth",
+        "device": "cuda:0",
+        "model": "depth-anything",
+        "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+        "precision": "fp32",
+        "inference_ms": 78.59,
+        "load_ms": 0,
+        "peak_vram_mb": 1150.33,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "scale": "relative_inverse_depth"
+      },
+      {
+        "tool": "segment_instances",
+        "kind": "mask",
+        "device": "cuda:0",
+        "model": "sam2",
+        "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "precision": "fp32",
+        "inference_ms": 130.11,
+        "load_ms": 0,
+        "peak_vram_mb": 1279.13,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "sam_image_cache_hit": false,
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4,
+        "areas": [
+          89114,
+          23618,
+          5534,
+          113437
+        ]
+      },
+      {
+        "tool": "make_point_cloud",
+        "kind": "point_cloud",
+        "geometry": "relative_depth_backprojection",
+        "point_count": 120827,
+        "relations": [
+          {
+            "nearer": 4,
+            "farther": 1
+          },
+          {
+            "nearer": 1,
+            "farther": 2
+          }
+        ],
+        "objects": [
+          "table",
+          "sofa",
+          "chair"
+        ]
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "detect": {
+        "state": "completed",
+        "elapsed_ms": 407.8,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "depth": {
+        "state": "completed",
+        "elapsed_ms": 510.79,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "segment": {
+        "state": "completed",
+        "elapsed_ms": 508.68,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "geometry": {
+        "state": "completed",
+        "elapsed_ms": 446.05,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "sfm": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "reconstruct_scene",
+        "kind": "point_cloud",
+        "device": "cpu",
+        "model": "PyCOLMAP",
+        "version": "3.13.0",
+        "scale": "uncalibrated_similarity",
+        "geometry": "sparse_sfm",
+        "point_count": 1760,
+        "registered_images": 5,
+        "reprojection_error_pixels": 0.2372949574967238
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "reconstruct": {
+        "state": "completed",
+        "elapsed_ms": 15682.94,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "inspection": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "train_inspection",
+        "kind": "inspection",
+        "device": "cuda:0",
+        "model": "mobilenet",
+        "version": "IMAGENET1K_V1",
+        "precision": "fp32",
+        "inference_ms": 13.98,
+        "load_ms": 0,
+        "peak_vram_mb": 1001.62,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced"
+      },
+      {
+        "tool": "inspect_samples",
+        "kind": "inspection",
+        "device": "cuda:0",
+        "model": "mobilenet",
+        "version": "IMAGENET1K_V1",
+        "precision": "fp32",
+        "inference_ms": 9.58,
+        "load_ms": 0,
+        "peak_vram_mb": 999.38,
+        "peak_reserved_mb": 2016.0,
+        "backend": "pytorch",
+        "profile": "balanced",
+        "anomalies": 1,
+        "scores": [
+          {
+            "score": 0.1224244236946106,
+            "anomaly": false
+          },
+          {
+            "score": 1.024227499961853,
+            "anomaly": true
+          }
+        ]
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "normal": {
+        "state": "completed",
+        "elapsed_ms": 139.91,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "inspect": {
+        "state": "completed",
+        "elapsed_ms": 202.83,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  },
+  "dataset": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "create_dataset",
+        "kind": "dataset",
+        "counts": {}
+      },
+      {
+        "tool": "auto_label_dataset",
+        "kind": "dataset",
+        "counts": {
+          "person": 2,
+          "cat": 2
+        }
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "coco-segmentation",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "yolo-segmentation",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "coco-detection",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "yolo-detection",
+        "annotations": 4,
+        "archive_validated": true
+      }
+    ],
+    "versions": 1,
+    "nodes": {
+      "dataset": {
+        "state": "completed",
+        "elapsed_ms": 54.14,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "label": {
+        "state": "completed",
+        "elapsed_ms": 1593.19,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "coco": {
+        "state": "completed",
+        "elapsed_ms": 376.1,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      },
+      "yolo": {
+        "state": "completed",
+        "elapsed_ms": 284.64,
+        "verification": {
+          "findings": [],
+          "level": "vision"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3975 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  },
+  "repeats": 3,
+  "cases": [
+    {
+      "policy": "no-cache",
+      "profile": "balanced",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 10217.88,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 6736.67,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 1123.04,
+              "load_ms": 3593.91,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1451.61,
+              "peak_reserved_mb": 1558.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 872.83,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 184.61,
+              "load_ms": 234.13,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 260.95,
+              "peak_reserved_mb": 374.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 796.01,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 160.12,
+              "load_ms": 249.39,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 430.57,
+              "peak_reserved_mb": 662.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 1173.43,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 1211.45,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 325.62,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 129.44,
+              "load_ms": 76.69,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 91.81,
+              "peak_reserved_mb": 174.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 314.26,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 25.12,
+              "load_ms": 60.07,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 87.91,
+              "peak_reserved_mb": 172.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 6577.94,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1659.66,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 556.99,
+              "load_ms": 909.74,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1514.03,
+              "peak_reserved_mb": 1622.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 699.99,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 85.53,
+              "load_ms": 110.13,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 325.02,
+              "peak_reserved_mb": 450.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 596.34,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 134.76,
+              "load_ms": 120.52,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 494.57,
+              "peak_reserved_mb": 726.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 2991.02,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 939.15,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 180.89,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 11.96,
+              "load_ms": 63.72,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 91.81,
+              "peak_reserved_mb": 126.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 279.97,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 8.88,
+              "load_ms": 75.51,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 87.91,
+              "peak_reserved_mb": 124.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3638.36,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1305.34,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 418.36,
+              "load_ms": 708.77,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1514.77,
+              "peak_reserved_mb": 1618.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 600.68,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 80.98,
+              "load_ms": 107.08,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 325.52,
+              "peak_reserved_mb": 450.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 633.3,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 131.27,
+              "load_ms": 117.76,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 494.51,
+              "peak_reserved_mb": 718.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 511.4,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 943.06,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 174.41,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 11.6,
+              "load_ms": 51.94,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 91.81,
+              "peak_reserved_mb": 126.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 276.42,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 7.89,
+              "load_ms": 55.33,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 87.91,
+              "peak_reserved_mb": 124.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3842.73,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1264.4,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 415.31,
+              "load_ms": 652.37,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1514.77,
+              "peak_reserved_mb": 1618.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 617.24,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 80.47,
+              "load_ms": 103.98,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 325.52,
+              "peak_reserved_mb": 450.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 1065.52,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 132.88,
+              "load_ms": 111.56,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 494.51,
+              "peak_reserved_mb": 718.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 474.45,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 822.0,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 182.96,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 9.74,
+              "load_ms": 51.81,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 91.81,
+              "peak_reserved_mb": 126.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 283.61,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 9.18,
+              "load_ms": 58.46,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 87.91,
+              "peak_reserved_mb": 124.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 3842.73,
+          "p95_ms": 6304.42
+        },
+        "inspection": {
+          "completed": 3,
+          "p50_ms": 939.15,
+          "p95_ms": 942.67
+        }
+      },
+      "device_before": {
+        "free_mib": 5130.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 0.0,
+        "reserved_mib": 0.0,
+        "torch_peak_mib": 0.0
+      },
+      "device_after": {
+        "free_mib": 4980.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 118.0,
+        "torch_peak_mib": 87.9
+      },
+      "cache_delta": {
+        "hits": 0,
+        "misses": 15,
+        "evictions": 15,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319781121.15
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319782591.53
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319782852.74
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319783049.06
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319783610.04
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319783866.05
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319787921.92
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319787998.12
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319788194.05
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319788279.03
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319788886.22
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319790016.6
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319790240.39
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319790429.08
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319790899.41
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319791149.1
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319792786.61
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319792850.98
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319793042.93
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319793106.72
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319793739.41
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319794810.14
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319795066.34
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319795251.67
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319795737.27
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319795982.48
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319797821.78
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319797883.87
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319798074.08
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "no-cache policy",
+          "at_ms": 319798142.25
+        }
+      ]
+    },
+    {
+      "policy": "lru",
+      "profile": "balanced",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 5717.44,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1053.87,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 258.4,
+              "load_ms": 635.11,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1514.77,
+              "peak_reserved_mb": 1618.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 620.75,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 82.86,
+              "load_ms": 97.86,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 984.9,
+              "peak_reserved_mb": 1634.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 2950.64,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 131.69,
+              "load_ms": 121.01,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1251.71,
+              "peak_reserved_mb": 1652.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 490.41,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 947.85,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 234.95,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 27.93,
+              "load_ms": 81.63,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 324.76,
+              "peak_reserved_mb": 532.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 246.92,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 26.33,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 322.5,
+              "peak_reserved_mb": 532.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3828.14,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1476.31,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 264.28,
+              "load_ms": 896.24,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1664.48,
+              "peak_reserved_mb": 1772.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 628.12,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 77.8,
+              "load_ms": 114.93,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 995.38,
+              "peak_reserved_mb": 1126.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 620.77,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 133.58,
+              "load_ms": 121.85,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1251.04,
+              "peak_reserved_mb": 1482.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 563.49,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 736.92,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 159.83,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 11.14,
+              "load_ms": 63.93,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 322.67,
+              "peak_reserved_mb": 518.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 210.62,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 6.83,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 320.96,
+              "peak_reserved_mb": 518.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3929.03,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1585.08,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 414.05,
+              "load_ms": 683.13,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1666.51,
+              "peak_reserved_mb": 1770.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 644.25,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 81.64,
+              "load_ms": 117.45,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 999.51,
+              "peak_reserved_mb": 1136.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 619.72,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 131.57,
+              "load_ms": 123.56,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1254.71,
+              "peak_reserved_mb": 1490.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 544.26,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 708.48,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 165.53,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 9.88,
+              "load_ms": 69.64,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 323.79,
+              "peak_reserved_mb": 574.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 174.4,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 7.28,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 321.31,
+              "peak_reserved_mb": 574.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3757.7,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1378.49,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 531.24,
+              "load_ms": 623.44,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1665.24,
+              "peak_reserved_mb": 1774.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 634.33,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 82.16,
+              "load_ms": 114.89,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 996.46,
+              "peak_reserved_mb": 1142.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 637.82,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 132.86,
+              "load_ms": 122.98,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1253.68,
+              "peak_reserved_mb": 1494.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 546.4,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 725.92,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 208.87,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 8.67,
+              "load_ms": 63.11,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 324.84,
+              "peak_reserved_mb": 614.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 190.46,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 6.81,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 321.77,
+              "peak_reserved_mb": 614.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 3828.14,
+          "p95_ms": 3918.94
+        },
+        "inspection": {
+          "completed": 3,
+          "p50_ms": 725.92,
+          "p95_ms": 735.82
+        }
+      },
+      "device_before": {
+        "free_mib": 4980.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 118.0,
+        "torch_peak_mib": 87.9
+      },
+      "device_after": {
+        "free_mib": 4484.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 316.4,
+        "reserved_mib": 614.0,
+        "torch_peak_mib": 321.8
+      },
+      "cache_delta": {
+        "hits": 3,
+        "misses": 12,
+        "evictions": 12,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319805727.89
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319805728.3
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319807250.96
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319807251.45
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319807934.03
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319807934.41
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319809785.77
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319809789.28
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319810029.75
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319810522.44
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319810522.92
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319812160.08
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319812160.69
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319812864.29
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319812864.87
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319814695.06
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319814698.58
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319814929.68
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319815422.57
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319815423.08
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319816850.51
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319816851.15
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319817538.64
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319817539.05
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319819398.69
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319819402.21
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319819684.95
+        }
+      ]
+    },
+    {
+      "policy": "resource-aware",
+      "profile": "balanced",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3555.87,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1312.71,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 406.33,
+              "load_ms": 714.33,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1514.77,
+              "peak_reserved_mb": 1618.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 622.77,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 81.17,
+              "load_ms": 103.96,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 984.9,
+              "peak_reserved_mb": 1634.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 613.84,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 128.9,
+              "load_ms": 116.44,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1251.71,
+              "peak_reserved_mb": 1652.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 486.49,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 955.95,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 226.81,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 27.32,
+              "load_ms": 69.21,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 324.76,
+              "peak_reserved_mb": 532.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 230.11,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 25.89,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 322.5,
+              "peak_reserved_mb": 532.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 4263.16,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1857.51,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 416.27,
+              "load_ms": 691.6,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1664.48,
+              "peak_reserved_mb": 1772.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 652.2,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 79.4,
+              "load_ms": 107.6,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 995.38,
+              "peak_reserved_mb": 1126.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 615.11,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 135.13,
+              "load_ms": 123.69,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1251.04,
+              "peak_reserved_mb": 1482.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 593.09,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 964.14,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 179.77,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 8.77,
+              "load_ms": 67.16,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 322.67,
+              "peak_reserved_mb": 518.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 196.56,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 7.57,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 320.96,
+              "peak_reserved_mb": 518.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3689.03,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1049.8,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 260.78,
+              "load_ms": 620.78,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1665.73,
+              "peak_reserved_mb": 1770.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 828.38,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 80.79,
+              "load_ms": 110.06,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 999.51,
+              "peak_reserved_mb": 1136.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 636.91,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 134.17,
+              "load_ms": 119.3,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1254.71,
+              "peak_reserved_mb": 1490.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 559.03,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 984.35,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 256.68,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 11.29,
+              "load_ms": 88.98,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 323.79,
+              "peak_reserved_mb": 574.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 280.51,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 20.19,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 321.31,
+              "peak_reserved_mb": 574.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 6551.53,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 3967.87,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 506.22,
+              "load_ms": 715.2,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1665.24,
+              "peak_reserved_mb": 1774.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 844.9,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 284.14,
+              "load_ms": 139.7,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 996.46,
+              "peak_reserved_mb": 1142.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 609.77,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 135.04,
+              "load_ms": 124.13,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1253.68,
+              "peak_reserved_mb": 1494.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 613.14,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "inspection",
+          "profile": "balanced",
+          "wall_ms": 952.26,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "train_inspection",
+              "elapsed_ms": 162.8,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 8.25,
+              "load_ms": 62.2,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 325.59,
+              "peak_reserved_mb": 590.0,
+              "fallback": null
+            },
+            {
+              "tool": "inspect_samples",
+              "elapsed_ms": 218.04,
+              "model": "mobilenet",
+              "version": "IMAGENET1K_V1",
+              "device": "cuda:0",
+              "inference_ms": 6.93,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 322.77,
+              "peak_reserved_mb": 590.0,
+              "fallback": null,
+              "anomalies": 1
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 4263.16,
+          "p95_ms": 6322.69
+        },
+        "inspection": {
+          "completed": 3,
+          "p50_ms": 964.14,
+          "p95_ms": 982.33
+        }
+      },
+      "device_before": {
+        "free_mib": 4980.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 118.0,
+        "torch_peak_mib": 321.8
+      },
+      "device_after": {
+        "free_mib": 4508.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 317.4,
+        "reserved_mib": 590.0,
+        "torch_peak_mib": 322.8
+      },
+      "cache_delta": {
+        "hits": 3,
+        "misses": 12,
+        "evictions": 12,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319825066.82
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319825067.3
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319827013.07
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319827013.78
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319827724.43
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319827724.82
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319829558.52
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319829561.66
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319830066.84
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319830568.39
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319830568.88
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319831807.33
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319831807.84
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319832545.88
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319832546.3
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319834623.45
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319834628.0
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319834987.14
+        },
+        {
+          "event": "miss",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319835553.67
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319835554.19
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319839600.17
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319839600.75
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319840507.36
+        },
+        {
+          "event": "eviction",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319840508.02
+        },
+        {
+          "event": "miss",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319842441.21
+        },
+        {
+          "event": "eviction",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": "resident limit",
+          "at_ms": 319842445.12
+        },
+        {
+          "event": "hit",
+          "model": "mobilenet",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319842708.28
+        }
+      ]
+    },
+    {
+      "policy": "resource-aware",
+      "profile": "fast",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "fast",
+          "wall_ms": 3898.84,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1254.49,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 318.17,
+              "load_ms": 759.52,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "fast",
+              "peak_vram_mb": 1174.58,
+              "peak_reserved_mb": 1352.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 915.77,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 357.56,
+              "load_ms": 101.68,
+              "precision": "mixed-fp16",
+              "cold": true,
+              "profile": "fast",
+              "peak_vram_mb": 982.6,
+              "peak_reserved_mb": 1384.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 710.53,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 119.75,
+              "load_ms": 221.56,
+              "precision": "mixed-fp16",
+              "cold": true,
+              "profile": "fast",
+              "peak_vram_mb": 1189.33,
+              "peak_reserved_mb": 1402.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89126,
+                23606,
+                5529,
+                113364
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 452.11,
+              "point_count": 120545,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "fast",
+          "wall_ms": 3759.71,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 434.24,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 263.98,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1403.14,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 494.34,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 44.12,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1115.29,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 758.36,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 359.74,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1189.56,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89126,
+                23606,
+                5529,
+                113364
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 492.58,
+              "point_count": 120545,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "fast",
+          "wall_ms": 2126.0,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 328.03,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 164.97,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1402.01,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 476.1,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 37.95,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1114.64,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 479.62,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 80.95,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1190.56,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89126,
+                23606,
+                5529,
+                113364
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 434.31,
+              "point_count": 120545,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "fast",
+          "wall_ms": 4958.34,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 2762.96,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 228.77,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1404.11,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 602.95,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 154.42,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1116.81,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 653.12,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 307.3,
+              "load_ms": 0,
+              "precision": "mixed-fp16",
+              "cold": false,
+              "profile": "fast",
+              "peak_vram_mb": 1188.88,
+              "peak_reserved_mb": 1518.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89126,
+                23606,
+                5529,
+                113364
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 496.11,
+              "point_count": 120545,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 3759.71,
+          "p95_ms": 4838.48
+        }
+      },
+      "device_before": {
+        "free_mib": 4980.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 118.0,
+        "torch_peak_mib": 322.8
+      },
+      "device_after": {
+        "free_mib": 3570.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 959.8,
+        "reserved_mib": 1518.0,
+        "torch_peak_mib": 1188.9
+      },
+      "cache_delta": {
+        "hits": 9,
+        "misses": 0,
+        "evictions": 0,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319847429.16
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319849099.66
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319849664.28
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319851266.53
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319851646.8
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319852180.65
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319853436.67
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319856248.72
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319856925.51
+        }
+      ]
+    },
+    {
+      "policy": "resource-aware",
+      "profile": "balanced",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3722.41,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1227.35,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 400.48,
+              "load_ms": 637.37,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1516.37,
+              "peak_reserved_mb": 1616.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 618.3,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 82.41,
+              "load_ms": 105.72,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 986.37,
+              "peak_reserved_mb": 1632.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 626.67,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 136.89,
+              "load_ms": 113.51,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "balanced",
+              "peak_vram_mb": 1252.34,
+              "peak_reserved_mb": 1650.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 527.17,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 2736.46,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 507.37,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 316.07,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1752.42,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 500.65,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 81.59,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1123.54,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 480.35,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 129.33,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1252.34,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 733.51,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 2504.57,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 493.15,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 325.19,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1749.81,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 522.27,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 83.97,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1124.06,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 491.54,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 130.27,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1252.34,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 548.1,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "balanced",
+          "wall_ms": 3838.65,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 451.1,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 252.16,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1751.17,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 532.72,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 85.2,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1123.54,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 489.17,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 131.12,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "balanced",
+              "peak_vram_mb": 1252.34,
+              "peak_reserved_mb": 1868.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89114,
+                23618,
+                5534,
+                113437
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 549.66,
+              "point_count": 120827,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 2736.46,
+          "p95_ms": 3728.43
+        }
+      },
+      "device_before": {
+        "free_mib": 4952.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 136.0,
+        "torch_peak_mib": 1188.9
+      },
+      "device_after": {
+        "free_mib": 3220.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 967.3,
+        "reserved_mib": 1868.0,
+        "torch_peak_mib": 1252.3
+      },
+      "cache_delta": {
+        "hits": 9,
+        "misses": 0,
+        "evictions": 0,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319862386.92
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319862945.16
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319863508.96
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319865170.55
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319865711.83
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319866289.02
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319867746.97
+        },
+        {
+          "event": "hit",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319868248.12
+        },
+        {
+          "event": "hit",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319868842.25
+        }
+      ]
+    },
+    {
+      "policy": "resource-aware",
+      "profile": "precise",
+      "gpu_budget_mib": 3000,
+      "warmup": [
+        {
+          "demo": "room",
+          "profile": "precise",
+          "wall_ms": 4755.14,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 1475.41,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 566.0,
+              "load_ms": 720.92,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1955.04,
+              "peak_reserved_mb": 2138.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 741.11,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 150.81,
+              "load_ms": 102.9,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1094.96,
+              "peak_reserved_mb": 2154.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 580.49,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 130.84,
+              "load_ms": 114.96,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1251.78,
+              "peak_reserved_mb": 2170.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89116,
+                23626,
+                5540,
+                113447
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 1501.63,
+              "point_count": 120897,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "demo": "room",
+          "profile": "precise",
+          "wall_ms": 3216.44,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 766.61,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 571.39,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "precise",
+              "peak_vram_mb": 1956.53,
+              "peak_reserved_mb": 2128.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 681.21,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 148.72,
+              "load_ms": 96.18,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1095.46,
+              "peak_reserved_mb": 2144.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 620.31,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 136.9,
+              "load_ms": 114.98,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1253.34,
+              "peak_reserved_mb": 2160.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89116,
+                23626,
+                5540,
+                113447
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 553.49,
+              "point_count": 120897,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "precise",
+          "wall_ms": 3416.71,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 923.74,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 478.11,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "precise",
+              "peak_vram_mb": 1955.04,
+              "peak_reserved_mb": 2138.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 716.16,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 152.48,
+              "load_ms": 101.87,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1094.96,
+              "peak_reserved_mb": 2154.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 634.31,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 141.55,
+              "load_ms": 120.48,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1251.78,
+              "peak_reserved_mb": 2170.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89116,
+                23626,
+                5540,
+                113447
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 539.2,
+              "point_count": 120897,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        },
+        {
+          "demo": "room",
+          "profile": "precise",
+          "wall_ms": 3376.0,
+          "status": "completed",
+          "error": null,
+          "tools": [
+            {
+              "tool": "detect_open_vocab",
+              "elapsed_ms": 556.92,
+              "model": "grounding-dino",
+              "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+              "device": "cuda:0",
+              "inference_ms": 383.63,
+              "load_ms": 0,
+              "precision": "fp32",
+              "cold": false,
+              "profile": "precise",
+              "peak_vram_mb": 1956.53,
+              "peak_reserved_mb": 2128.0,
+              "fallback": null,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4
+            },
+            {
+              "tool": "estimate_depth",
+              "elapsed_ms": 717.62,
+              "model": "depth-anything",
+              "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+              "device": "cuda:0",
+              "inference_ms": 155.98,
+              "load_ms": 102.98,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1095.46,
+              "peak_reserved_mb": 2144.0,
+              "fallback": null
+            },
+            {
+              "tool": "segment_instances",
+              "elapsed_ms": 619.04,
+              "model": "sam2",
+              "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+              "device": "cuda:0",
+              "inference_ms": 133.51,
+              "load_ms": 117.96,
+              "precision": "fp32",
+              "cold": true,
+              "profile": "precise",
+              "peak_vram_mb": 1253.34,
+              "peak_reserved_mb": 2160.0,
+              "fallback": null,
+              "sam_image_cache_hit": false,
+              "counts": {
+                "sofa": 1,
+                "chair": 1,
+                "lamp": 1,
+                "table": 1
+              },
+              "total": 4,
+              "mask_area": [
+                89116,
+                23626,
+                5540,
+                113447
+              ]
+            },
+            {
+              "tool": "make_point_cloud",
+              "elapsed_ms": 589.37,
+              "point_count": 120897,
+              "relations": [
+                {
+                  "nearer": 4,
+                  "farther": 1
+                },
+                {
+                  "nearer": 1,
+                  "farther": 2
+                },
+                {
+                  "nearer": 2,
+                  "farther": 3
+                }
+              ],
+              "nearest_objects": [
+                "table",
+                "sofa",
+                "chair",
+                "lamp"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "room": {
+          "completed": 3,
+          "p50_ms": 3376.0,
+          "p95_ms": 3412.64
+        }
+      },
+      "device_before": {
+        "free_mib": 4866.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 73.1,
+        "reserved_mib": 222.0,
+        "torch_peak_mib": 1252.3
+      },
+      "device_after": {
+        "free_mib": 2928.0,
+        "total_mib": 6143.5,
+        "allocated_mib": 968.3,
+        "reserved_mib": 2160.0,
+        "torch_peak_mib": 1253.3
+      },
+      "cache_delta": {
+        "hits": 3,
+        "misses": 6,
+        "evictions": 6,
+        "oom": 0,
+        "cpu_fallbacks": 0,
+        "sam_feature_hits": 0
+      },
+      "decisions": [
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319876608.45
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319876614.59
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319876618.37
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319877454.06
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319878189.91
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319879896.88
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319879905.13
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319879909.21
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319880912.24
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319881683.53
+        },
+        {
+          "event": "eviction",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319883396.4
+        },
+        {
+          "event": "eviction",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": "GPU headroom",
+          "at_ms": 319883405.08
+        },
+        {
+          "event": "hit",
+          "model": "grounding-dino",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319883409.28
+        },
+        {
+          "event": "miss",
+          "model": "depth-anything",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319884019.58
+        },
+        {
+          "event": "miss",
+          "model": "sam2",
+          "device": "cuda:0",
+          "reason": null,
+          "at_ms": 319884794.0
+        }
+      ]
+    }
+  ]
+}

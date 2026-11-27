@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 51" role="img" aria-label="VisionAgent Studio">
+  <path d="M5 12L24 43L43 12H32L24 27L16 12Z" fill="none" stroke="#a9c0d8" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="8" r="3" fill="#a9c0d8"/>
+  <text x="55" y="37" fill="#f7f4ee" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" textLength="210" lengthAdjust="spacingAndGlyphs">VisionAgent</text>
+  <text x="277" y="36" fill="#a9c0d8" font-family="Georgia, serif" font-style="italic" font-size="21">Studio</text>
+</svg>

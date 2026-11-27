@@ -1,0 +1,7 @@
+# Performance and runtime choices
+
+With a fixed three-model residency cap, the Step 3 resource-aware policy evicted repeatedly in a four-model working set. Step 4 uses a separate GPU working-set ceiling and a measured resident-size estimate when deciding incremental headroom. The allocator's reserved but unallocated memory can satisfy a new request. Under pressure, the policy considers recent reload durations when evicting an idle model. LRU retains the three-model baseline. No Cache unloads every model operation.
+
+Input preprocessing, transfers, host forward dispatch, postprocessing, disk writes and verification have separate measurements where instrumented. Forward dispatch on CUDA is asynchronous. The model adapter synchronizes at the aggregate model timer boundary. Artifact files become reachable after their database index is committed, allowing file writes outside SQLite's writer lock. Detection batches transfer selected NMS results to the CPU in bulk. Empty text candidates from Grounding DINO are dropped before they can invalidate a result.
+
+ORT CUDA was tested in a private package overlay with CUDA 12.8 and the existing PyTorch-provided DLLs. The application keeps the previous PyTorch CUDA runtime and explicit CPU ORT option. The GPU experiment measures copied and device-bound outputs alongside the standard CPU variants. Dynamic shapes and hardware outside this Windows host require separate verification. [Data and comparisons](BENCHMARK_RESULTS.md) · [ORT CUDA](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html)

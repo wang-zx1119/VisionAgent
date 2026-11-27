@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "name": "VisionAgent-Bench",
+  "case_count": 60,
+  "seed": 82661,
+  "rows": [
+    {
+      "id": "image-compare",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 557.9,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "compare_images"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 16.038,
+          "artifact_write_ms": 0.949,
+          "tool_ms": 111.912,
+          "verification_ms": 16.186
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-click",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "latency_ms": 5790.09,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "segment_instances"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 12.937,
+          "artifact_write_ms": 1.268,
+          "model_init_ms": 3556.223,
+          "tool_ms": 5404.759,
+          "verification_ms": 31.464,
+          "weights_to_device_ms": 149.338
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-box",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "latency_ms": 272.95,
+      "success": false,
+      "task_state": "failed",
+      "error": "Segmentation box is outside the image.",
+      "valid_plan": true,
+      "tool_selection": false,
+      "grounded": false,
+      "artifact_complete": false,
+      "multi_step_complete": false,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {}
+      },
+      "usage": []
+    }
+  ],
+  "groups": {
+    "fixed": {
+      "selected": 3,
+      "evaluated": 3,
+      "metrics": {
+        "success": {
+          "passed": 2,
+          "n": 3
+        },
+        "valid_plan": {
+          "passed": 3,
+          "n": 3
+        },
+        "tool_selection": {
+          "passed": 2,
+          "n": 3
+        },
+        "grounded": {
+          "passed": 2,
+          "n": 3
+        },
+        "artifact_complete": {
+          "passed": 2,
+          "n": 3
+        },
+        "multi_step_complete": {
+          "passed": 2,
+          "n": 3
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 3
+        }
+      },
+      "p50_ms": 557.9,
+      "p95_ms": 5266.870999999999,
+      "tokens": 0
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="342" role="img" aria-label="MobileNetV3 inference backends">
+<rect width="790" height="342" rx="14" fill="#F7F4EE"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#262521">
+<text x="27" y="40" font-size="25" fill="#262521" font-family="Georgia, serif">MobileNetV3 inference backends</text>
+<text x="28" y="66" font-size="13" fill="#6E6A63">P50 · FP32 · RTX 3060 Laptop / i7-12700H · 30 samples per backend</text>
+<text x="28" y="115" font-size="14">TORCH CPU</text>
+<rect x="216" y="99" width="343.24" height="21" rx="4" fill="#5D82A6"/>
+<text x="682" y="115" font-size="14">10.77 ms</text>
+<text x="28" y="170" font-size="14">TORCH CUDA</text>
+<rect x="216" y="154" width="450.00" height="21" rx="4" fill="#5D82A6"/>
+<text x="682" y="170" font-size="14">14.12 ms</text>
+<text x="28" y="225" font-size="14">ORT CPU</text>
+<rect x="216" y="209" width="83.95" height="21" rx="4" fill="#5D82A6"/>
+<text x="682" y="225" font-size="14">2.63 ms</text>
+<text x="28" y="280" font-size="14">ORT CUDA</text>
+<rect x="216" y="264" width="101.79" height="21" rx="4" fill="#6E8B74"/>
+<text x="682" y="280" font-size="14">3.19 ms</text>
+</g></svg>

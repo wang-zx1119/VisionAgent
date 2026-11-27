@@ -1,0 +1,77 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "visualScale": 1,
+    "composer": {
+      "x": 441.5,
+      "y": 423.546875,
+      "width": 840,
+      "height": 154
+    },
+    "mainWidth": 1157,
+    "pageWidth": 1440,
+    "localSerif": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "visualScale": 1,
+    "composer": {
+      "x": 681.5,
+      "y": 508.140625,
+      "width": 840,
+      "height": 154
+    },
+    "mainWidth": 1637,
+    "pageWidth": 1920,
+    "localSerif": true
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "dpr": 1,
+    "visualScale": 1,
+    "composer": {
+      "x": 1001.5,
+      "y": 684.546875,
+      "width": 840,
+      "height": 154
+    },
+    "mainWidth": 2277,
+    "pageWidth": 2560,
+    "localSerif": true
+  },
+  {
+    "width": 860,
+    "height": 720,
+    "dpr": 1,
+    "visualScale": 1,
+    "composer": {
+      "x": 248.78125,
+      "y": 310.296875,
+      "width": 576.828125,
+      "height": 154
+    },
+    "mainWidth": 645.609375,
+    "pageWidth": 860,
+    "localSerif": true
+  },
+  {
+    "width": 460,
+    "height": 760,
+    "dpr": 1,
+    "visualScale": 1,
+    "composer": {
+      "x": 53,
+      "y": 323.75,
+      "width": 391,
+      "height": 175
+    },
+    "mainWidth": 423,
+    "pageWidth": 460,
+    "localSerif": true
+  }
+]

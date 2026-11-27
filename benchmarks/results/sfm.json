@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "COLMAP South Building five-view subset",
+  "dataset_url": "https://github.com/colmap/colmap/releases/download/3.11.1/south-building.zip",
+  "source_sha256": {
+    "P1180141.JPG": "be3e0dff291078c936462a00c5fd9c28c96607654395fbd320769ae0b3732b3f",
+    "P1180142.JPG": "ac400c467eb5240d4bceea84f7291fd1798079aca75cfd76eafcce5656fa6346",
+    "P1180143.JPG": "92d887729eaf159bcc3900e454e089fdfd810b6ca527eefbd9af040decb776d4",
+    "P1180144.JPG": "9b160183250da6bac0c025a3635508c544c9aaa85cecc56da20dbbeef0eb9f63",
+    "P1180145.JPG": "8dbe80258e34e7d676cc25c4ae6f14374640456b5197d289663e075a80dd785b"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  },
+  "device": "cpu",
+  "model": "PyCOLMAP",
+  "version": "3.13.0",
+  "registered_images": 5,
+  "supplied_images": 5,
+  "point_count": 1688,
+  "reprojection_error_pixels": 0.24169982908055726,
+  "scale": "uncalibrated_similarity",
+  "elapsed_s": 26.153590300003998,
+  "ply_header_valid": true,
+  "status": "completed"
+}

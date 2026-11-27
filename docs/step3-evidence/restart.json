@@ -1,0 +1,12 @@
+{
+  "interrupted_node": "depth",
+  "startup_state": "paused",
+  "final_state": "completed",
+  "reused_node": "resize",
+  "checkpoint_unchanged": true,
+  "remaining_nodes": [
+    "depth",
+    "inspect"
+  ],
+  "versions": 1
+}

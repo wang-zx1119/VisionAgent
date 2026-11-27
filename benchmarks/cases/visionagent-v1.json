@@ -1,0 +1,990 @@
+{
+  "schema": 1,
+  "seed": 82661,
+  "defaults": {
+    "timeout_s": 240,
+    "profile": "balanced",
+    "api_ceiling_cny": 0.25,
+    "source": "demo fixtures documented in docs/DEMO_GUIDE.md",
+    "baselines": [
+      "fixed",
+      "full",
+      "schema",
+      "vision-only",
+      "vlm-only"
+    ]
+  },
+  "cases": [
+    {
+      "id": "image-count",
+      "category": "image",
+      "split": "pilot",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "统计照片中的人物与猫，输出类别计数。",
+      "expected": {
+        "tool": "detect_objects",
+        "artifact": "detections_data",
+        "facts": {
+          "counts": {
+            "person": 1,
+            "cat": 1
+          }
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-geometry",
+      "category": "image",
+      "split": "pilot",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Read the original pixel dimensions, then make a preview 384 pixels wide.",
+      "expected": {
+        "tool": "transform_image",
+        "artifact": "image",
+        "facts": {
+          "width": 384
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-person",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "只统计人物，返回编号和框。",
+      "expected": {
+        "tool": "detect_objects",
+        "artifact": "detections_data",
+        "facts": {
+          "counts": {
+            "person": 1
+          }
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-cat",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Locate the cat only and export its bounding box.",
+      "expected": {
+        "tool": "detect_objects",
+        "artifact": "detections_data",
+        "facts": {
+          "counts": {
+            "cat": 1
+          }
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-ocr",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "ocr.png"
+      ],
+      "instruction": "识别图片中的英文招牌，保留位置。",
+      "expected": {
+        "tool": "read_text",
+        "artifact": "structured",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-exif",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Report the pixel dimensions of the source image.",
+      "expected": {
+        "tool": "media_metadata",
+        "artifact": null,
+        "facts": {
+          "width": 1280
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-classify",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "List five ImageNet predictions with scores.",
+      "expected": {
+        "tool": "classify_image",
+        "artifact": "structured",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-pose",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "在人物上标出 COCO 关节点。",
+      "expected": {
+        "tool": "detect_pose",
+        "artifact": "annotation",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-compare",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "量化两张图片的像素差异并输出可视化。",
+      "expected": {
+        "tool": "compare_images",
+        "artifact": "annotation",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "image-empty",
+      "category": "image",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Check whether a rhinoceros appears and report an empty set if absent.",
+      "expected": {
+        "tool": "detect_open_vocab",
+        "artifact": "detections_data",
+        "facts": {
+          "total": 0
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "seg-cat",
+      "category": "segmentation",
+      "split": "pilot",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "先定位猫，再从对应检测框生成猫的实例掩码。",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {
+          "counts": {
+            "cat": 1
+          }
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "seg-both",
+      "category": "segmentation",
+      "split": "pilot",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Detect people and cats and save one mask for each instance. Perform a semantic review.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {
+          "total": 2
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "seg-room",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "在这张室内照片分割沙发与椅子，每类保留实例。",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {
+          "counts": {
+            "sofa": 1,
+            "chair": 1
+          }
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "seg-click",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Segment the surface at pixel (650,510) using a positive click.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "seg-box",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Segment inside box [20,60,450,490] and export a mask.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "seg-transform",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "先缩放到宽 640，再检测人物并按框分割。",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 3
+      }
+    },
+    {
+      "id": "seg-crop",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Inspect the left image crop and segment the largest visible piece of seating.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 3
+      }
+    },
+    {
+      "id": "seg-cascade",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Use open labels for lamp and table, then segment detected instances.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "seg-resize-ref",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "生成猫掩码以及与掩码对齐的来源缩略图。",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "mask",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "seg-audit",
+      "category": "segmentation",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Segment the person and save both a binary mask and the instance manifest.",
+      "expected": {
+        "tool": "segment_instances",
+        "artifact": "instances_data",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "video-frame-detect",
+      "category": "video",
+      "split": "pilot",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "抽取第 1 秒的帧，再计数其中的人和猫，保留帧和检测 JSON。",
+      "expected": {
+        "tool": "detect_objects",
+        "artifact": "detections_data",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "video-midpoint",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "Export the representative midpoint frame and report its pixel dimensions.",
+      "expected": {
+        "tool": "extract_frame",
+        "artifact": "image",
+        "facts": {
+          "frame": 30
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "video-repair",
+      "category": "video",
+      "split": "fault",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "请求第 9000 帧，若超出范围则纠正为该视频的中间帧。",
+      "expected": {
+        "tool": "extract_frame",
+        "artifact": "image",
+        "facts": {
+          "frame": 30
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-sample",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "Export three uniformly spaced frames with timestamps.",
+      "expected": {
+        "tool": "sample_video",
+        "artifact": "image",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-scenes",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "Find scene changes and provide timestamped candidate frames.",
+      "expected": {
+        "tool": "sample_video",
+        "artifact": "structured",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-clip",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "剪出 0.5 到 1.5 秒区间并输出 MP4。",
+      "expected": {
+        "tool": "clip_video",
+        "artifact": "video",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-track",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "traffic.mp4"
+      ],
+      "instruction": "Track road vehicles and provide trajectories and the count crossing the line at 72% of image height.",
+      "expected": {
+        "tool": "track_video",
+        "artifact": "tracks_data",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-windows",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "traffic.mp4"
+      ],
+      "instruction": "跟踪道路车辆并按时间窗口汇总区域内数量。",
+      "expected": {
+        "tool": "video_count_windows",
+        "artifact": "structured",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "video-metadata",
+      "category": "video",
+      "split": "holdout",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "Report video frame count, pixel size and FPS without exporting a clip.",
+      "expected": {
+        "tool": "media_metadata",
+        "artifact": null,
+        "facts": {
+          "frames": 60
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "video-semantics",
+      "category": "video",
+      "split": "pilot",
+      "media": [
+        "sample.mp4"
+      ],
+      "instruction": "用三个代表帧理解内容并引用采样时间。先抽第一秒检测猫，再依据帧和证据给出摘要。",
+      "expected": {
+        "tool": "summarize_video",
+        "artifact": "image",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-depth",
+      "category": "geometry",
+      "split": "pilot",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "生成对齐的相对逆深度场和可视化图，不使用绝对米制。",
+      "expected": {
+        "tool": "estimate_depth",
+        "artifact": "depth_data",
+        "facts": {
+          "scale": "relative_inverse_depth"
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "geo-nearest",
+      "category": "geometry",
+      "split": "pilot",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "识别室内家具，估计相对深度，依据掩码选出距离镜头最近的三个家具，分别输出三份 PLY，并比较它们的相对位置。",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {
+          "objects_length": 3
+        },
+        "min_steps": 4
+      }
+    },
+    {
+      "id": "geo-scene",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Generate a colored scene point cloud using estimated inverse depth.",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-camera",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Estimate normalized camera intrinsics and a single-view geometry map.",
+      "expected": {
+        "tool": "estimate_camera_geometry",
+        "artifact": "geometry_data",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "geo-sample",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "生成深度后读取图像中心附近像素的相对逆深度。",
+      "expected": {
+        "tool": "sample_depth",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-box",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Average aligned relative depth over rectangle [500,400,800,650].",
+      "expected": {
+        "tool": "sample_depth",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-mask",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "先分割沙发，再对沙发掩码求相对逆深度统计。",
+      "expected": {
+        "tool": "sample_depth",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 4
+      }
+    },
+    {
+      "id": "geo-filter",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Backproject depth and remove statistical point outliers.",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-cloud-stats",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "读取重建点云的三轴包围盒和点数。",
+      "expected": {
+        "tool": "inspect_point_cloud",
+        "artifact": "structured",
+        "facts": {},
+        "min_steps": 3
+      }
+    },
+    {
+      "id": "geo-units",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "保存室内点云并报告其可支持的测量单位。",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {
+          "units": "arbitrary"
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "geo-sfm",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "view-1.jpg",
+        "view-2.jpg",
+        "view-3.jpg",
+        "view-4.jpg",
+        "view-5.jpg"
+      ],
+      "instruction": "Recover an uncalibrated sparse structure from the five overlapping views.",
+      "expected": {
+        "tool": "reconstruct_scene",
+        "artifact": "point_cloud",
+        "facts": {
+          "registered_images": 5
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "geo-sfm-small",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "view-1.jpg",
+        "view-2.jpg",
+        "view-3.jpg"
+      ],
+      "instruction": "用三张重叠照片重建并输出至少两个注册视角。",
+      "expected": {
+        "tool": "reconstruct_scene",
+        "artifact": "point_cloud",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "geo-left-right",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "比较桌子与沙发在三维中心位置的左右关系。",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {},
+        "min_steps": 4
+      }
+    },
+    {
+      "id": "geo-depth-viz",
+      "category": "geometry",
+      "split": "holdout",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Produce a normalized depth visualization using the viridis palette.",
+      "expected": {
+        "tool": "estimate_depth",
+        "artifact": "depth",
+        "facts": {
+          "color_map": "viridis"
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "geo-depth-ref",
+      "category": "geometry",
+      "split": "followup",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Use a previously generated aligned depth artifact to build a cloud without estimating depth again.",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": "point_cloud",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "data-normal",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "normal-1.jpg",
+        "normal-2.jpg",
+        "normal-3.jpg"
+      ],
+      "instruction": "使用这些正常件拟合质检参考特征。",
+      "expected": {
+        "tool": "train_inspection",
+        "artifact": "inspection_model",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "data-inspect",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "normal-1.jpg",
+        "normal-2.jpg",
+        "normal-3.jpg",
+        "inspection-1.jpg",
+        "inspection-2.jpg"
+      ],
+      "instruction": "Fit a reference bank and flag defects in the two held-out parts.",
+      "expected": {
+        "tool": "inspect_samples",
+        "artifact": "heatmap",
+        "facts": {
+          "anomalies": 1
+        },
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "data-create",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "创建包含 cat 和 person 的图像标注集。",
+      "expected": {
+        "tool": "create_dataset",
+        "artifact": "dataset_data",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "data-auto",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "Create a dataset and automatically produce cat and person polygon masks.",
+      "expected": {
+        "tool": "auto_label_dataset",
+        "artifact": "dataset_data",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "data-coco",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "输出自动标注数据的 COCO 实例分割 ZIP。",
+      "expected": {
+        "tool": "export_dataset",
+        "artifact": "archive",
+        "facts": {
+          "format": "coco-segmentation"
+        },
+        "min_steps": 3
+      }
+    },
+    {
+      "id": "data-yolo",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "Export reviewed object boxes as YOLO detection annotations.",
+      "expected": {
+        "tool": "export_dataset",
+        "artifact": "archive",
+        "facts": {
+          "format": "yolo-detection"
+        },
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "data-parallel",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "标注两张图并分别导出 COCO 和 YOLO 两个子图节点。",
+      "expected": {
+        "tool": "export_dataset",
+        "artifact": "archive",
+        "facts": {},
+        "min_steps": 4
+      }
+    },
+    {
+      "id": "data-review",
+      "category": "dataset",
+      "split": "followup",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "保留人工审核状态并验证导出记录。",
+      "expected": {
+        "tool": "export_dataset",
+        "artifact": "archive",
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "data-no-mask",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Auto-label person boxes and omit instance segmentation.",
+      "expected": {
+        "tool": "auto_label_dataset",
+        "artifact": "dataset_data",
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "data-split",
+      "category": "dataset",
+      "split": "holdout",
+      "media": [
+        "sample.jpg",
+        "dataset-view.jpg"
+      ],
+      "instruction": "Use a reproducible train and validation split, then export boxes.",
+      "expected": {
+        "tool": "export_dataset",
+        "artifact": "archive",
+        "facts": {},
+        "min_steps": 3
+      }
+    },
+    {
+      "id": "fault-invalid-image",
+      "category": "recovery",
+      "split": "fault",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Reject bytes that do not decode as an image.",
+      "expected": {
+        "tool": "media_metadata",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "fault-artifact",
+      "category": "recovery",
+      "split": "fault",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Handle a missing linked artifact at recovery.",
+      "expected": {
+        "tool": "make_point_cloud",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "fault-model",
+      "category": "recovery",
+      "split": "fault",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Surface a missing optional weight without inventing detections.",
+      "expected": {
+        "tool": "detect_open_vocab",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 1
+      }
+    },
+    {
+      "id": "followup-mask",
+      "category": "recovery",
+      "split": "followup",
+      "media": [
+        "sample.jpg"
+      ],
+      "instruction": "Continue from the generated mask with a depth sampling task.",
+      "expected": {
+        "tool": "sample_depth",
+        "artifact": null,
+        "facts": {},
+        "min_steps": 2
+      }
+    },
+    {
+      "id": "fault-cold-restart",
+      "category": "recovery",
+      "split": "fault",
+      "media": [
+        "room.jpg"
+      ],
+      "instruction": "Resume after a completed transform and interrupted depth estimation.",
+      "expected": {
+        "tool": "estimate_depth",
+        "artifact": "depth_data",
+        "facts": {},
+        "min_steps": 1
+      }
+    }
+  ]
+}

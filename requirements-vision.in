@@ -1,0 +1,17 @@
+# Optional Windows/Linux vision runtime. Core uses the headless cv2 distribution.
+transformers==4.57.6
+open3d==0.19.0
+pycolmap==3.13.0
+imageio-ffmpeg==0.6.0
+mcp==1.26.0
+onnxruntime==1.24.4
+pyclipper==1.4.0
+shapely==2.1.2
+PyYAML==6.0.3
+six==1.17.0
+scipy==1.18.1
+matplotlib==3.11.2
+defusedxml==0.7.1
+requests==2.34.2
+tqdm==4.70.1
+pywin32==312 ; sys_platform == 'win32'

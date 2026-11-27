@@ -1,0 +1,310 @@
+{
+  "detect_rt_detr": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "rt-detr",
+      "version": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 6312.01,
+      "inference_ms": 1800.93,
+      "peak_vram_mb": 175.57,
+      "peak_reserved_mb": 238.0,
+      "counts": {
+        "cat": 1,
+        "person": 1,
+        "mouse": 1,
+        "knife": 1,
+        "bowl": 1
+      },
+      "status": "completed",
+      "error": null,
+      "detections_count": 5
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "rt-detr",
+      "version": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 89.99,
+      "peak_vram_mb": 184.58,
+      "peak_reserved_mb": 264.0,
+      "counts": {
+        "cat": 1,
+        "person": 1,
+        "mouse": 1,
+        "knife": 1,
+        "bowl": 1
+      },
+      "status": "completed",
+      "error": null,
+      "detections_count": 5
+    }
+  ],
+  "detect_open_vocab": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "grounding-dino",
+      "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 3444.46,
+      "inference_ms": 625.41,
+      "peak_vram_mb": 1334.38,
+      "peak_reserved_mb": 1416.0,
+      "counts": {
+        "person": 1,
+        "cat": 1
+      },
+      "status": "completed",
+      "error": null,
+      "detections_count": 2
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "grounding-dino",
+      "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 292.57,
+      "peak_vram_mb": 1334.38,
+      "peak_reserved_mb": 1416.0,
+      "counts": {
+        "person": 1,
+        "cat": 1
+      },
+      "status": "completed",
+      "error": null,
+      "detections_count": 2
+    }
+  ],
+  "segment_instances": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 501.08,
+      "inference_ms": 213.77,
+      "peak_vram_mb": 514.53,
+      "peak_reserved_mb": 756.0,
+      "counts": {
+        "object": 1
+      },
+      "status": "completed",
+      "error": null,
+      "instances_count": 1
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 125.43,
+      "peak_vram_mb": 578.53,
+      "peak_reserved_mb": 900.0,
+      "counts": {
+        "object": 1
+      },
+      "status": "completed",
+      "error": null,
+      "instances_count": 1
+    }
+  ],
+  "estimate_depth": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 457.66,
+      "inference_ms": 276.47,
+      "peak_vram_mb": 456.05,
+      "peak_reserved_mb": 628.0,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "depth-anything",
+      "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 167.09,
+      "peak_vram_mb": 456.05,
+      "peak_reserved_mb": 628.0,
+      "scale": "relative_inverse_depth",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "classify_image": [
+    {
+      "model": "mobilenet",
+      "version": "IMAGENET1K_V1",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 173.88,
+      "inference_ms": 129.09,
+      "peak_vram_mb": 163.56,
+      "peak_reserved_mb": 260.0,
+      "status": "completed",
+      "error": null,
+      "predictions_count": 5
+    },
+    {
+      "model": "mobilenet",
+      "version": "IMAGENET1K_V1",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 24.18,
+      "peak_vram_mb": 163.56,
+      "peak_reserved_mb": 260.0,
+      "status": "completed",
+      "error": null,
+      "predictions_count": 5
+    }
+  ],
+  "detect_pose": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "keypoint-rcnn",
+      "version": "COCO_V1",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 1383.63,
+      "inference_ms": 302.86,
+      "peak_vram_mb": 537.1,
+      "peak_reserved_mb": 660.0,
+      "status": "completed",
+      "error": null,
+      "people_count": 1
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "keypoint-rcnn",
+      "version": "COCO_V1",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 51.4,
+      "peak_vram_mb": 537.1,
+      "peak_reserved_mb": 660.0,
+      "status": "completed",
+      "error": null,
+      "people_count": 1
+    }
+  ],
+  "read_text": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "RapidOCR PP-OCR",
+      "version": "1.4.4",
+      "device": "cpu",
+      "status": "completed",
+      "error": null,
+      "regions_count": 2
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "RapidOCR PP-OCR",
+      "version": "1.4.4",
+      "device": "cpu",
+      "status": "completed",
+      "error": null,
+      "regions_count": 2
+    }
+  ],
+  "estimate_camera_geometry": [
+    {
+      "width": 960,
+      "height": 480,
+      "model": "moge2",
+      "version": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 2671.81,
+      "inference_ms": 551.23,
+      "peak_vram_mb": 881.16,
+      "peak_reserved_mb": 1070.0,
+      "scale": "learned_metric_estimate",
+      "point_count": 115200,
+      "valid_pixels": 460800,
+      "intrinsics_normalized": [
+        [
+          0.7818363308906555,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.563672661781311,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "completed",
+      "error": null
+    },
+    {
+      "width": 960,
+      "height": 480,
+      "model": "moge2",
+      "version": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+      "precision": "fp32",
+      "device": "cuda:0",
+      "load_ms": 0,
+      "inference_ms": 294.44,
+      "peak_vram_mb": 882.43,
+      "peak_reserved_mb": 1070.0,
+      "scale": "learned_metric_estimate",
+      "point_count": 115200,
+      "valid_pixels": 460800,
+      "intrinsics_normalized": [
+        [
+          0.7818363308906555,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.563672661781311,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "completed",
+      "error": null
+    }
+  ]
+}

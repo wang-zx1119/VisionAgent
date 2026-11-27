@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "name": "VisionAgent-Bench",
+  "case_count": 60,
+  "seed": 82661,
+  "rows": [
+    {
+      "id": "video-repair",
+      "mode": "fixed-schema",
+      "category": "video",
+      "split": "fault",
+      "latency_ms": 267.03,
+      "success": false,
+      "task_state": "failed",
+      "error": "Requested frame is outside the video duration.",
+      "valid_plan": true,
+      "tool_selection": false,
+      "grounded": false,
+      "artifact_complete": false,
+      "multi_step_complete": false,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [],
+      "semantic_checked": false,
+      "node_timings": {
+        "frame": {}
+      },
+      "usage": []
+    },
+    {
+      "id": "video-repair",
+      "mode": "fixed-vision-only",
+      "category": "video",
+      "split": "fault",
+      "latency_ms": 265.03,
+      "success": false,
+      "task_state": "failed",
+      "error": "Requested frame is outside the video duration.",
+      "valid_plan": true,
+      "tool_selection": false,
+      "grounded": false,
+      "artifact_complete": false,
+      "multi_step_complete": false,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [],
+      "semantic_checked": false,
+      "node_timings": {
+        "frame": {}
+      },
+      "usage": []
+    },
+    {
+      "id": "video-repair",
+      "mode": "fixed",
+      "category": "video",
+      "split": "fault",
+      "latency_ms": 472.03,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 1,
+      "node_tools": [
+        "extract_frame"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "frame": {
+          "artifact_validation_ms": 2.237,
+          "artifact_write_ms": 0.62,
+          "tool_ms": 99.508,
+          "verification_ms": 12.023
+        }
+      },
+      "usage": []
+    }
+  ],
+  "groups": {
+    "fixed-schema": {
+      "selected": 1,
+      "evaluated": 1,
+      "metrics": {
+        "success": {
+          "passed": 0,
+          "n": 1
+        },
+        "valid_plan": {
+          "passed": 1,
+          "n": 1
+        },
+        "tool_selection": {
+          "passed": 0,
+          "n": 1
+        },
+        "grounded": {
+          "passed": 0,
+          "n": 1
+        },
+        "artifact_complete": {
+          "passed": 0,
+          "n": 1
+        },
+        "multi_step_complete": {
+          "passed": 0,
+          "n": 1
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 1
+        }
+      },
+      "p50_ms": 267.03,
+      "p95_ms": 267.03,
+      "tokens": 0
+    },
+    "fixed-vision-only": {
+      "selected": 1,
+      "evaluated": 1,
+      "metrics": {
+        "success": {
+          "passed": 0,
+          "n": 1
+        },
+        "valid_plan": {
+          "passed": 1,
+          "n": 1
+        },
+        "tool_selection": {
+          "passed": 0,
+          "n": 1
+        },
+        "grounded": {
+          "passed": 0,
+          "n": 1
+        },
+        "artifact_complete": {
+          "passed": 0,
+          "n": 1
+        },
+        "multi_step_complete": {
+          "passed": 0,
+          "n": 1
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 1
+        }
+      },
+      "p50_ms": 265.03,
+      "p95_ms": 265.03,
+      "tokens": 0
+    },
+    "fixed": {
+      "selected": 1,
+      "evaluated": 1,
+      "metrics": {
+        "success": {
+          "passed": 1,
+          "n": 1
+        },
+        "valid_plan": {
+          "passed": 1,
+          "n": 1
+        },
+        "tool_selection": {
+          "passed": 1,
+          "n": 1
+        },
+        "grounded": {
+          "passed": 1,
+          "n": 1
+        },
+        "artifact_complete": {
+          "passed": 1,
+          "n": 1
+        },
+        "multi_step_complete": {
+          "passed": 1,
+          "n": 1
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 1
+        }
+      },
+      "p50_ms": 472.03,
+      "p95_ms": 472.03,
+      "tokens": 0
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  }
+}

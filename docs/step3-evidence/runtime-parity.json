@@ -1,0 +1,28 @@
+{
+  "classification_backend": "onnx-cpu",
+  "top5": [
+    "window shade",
+    "desk",
+    "studio couch",
+    "sliding door",
+    "dining table"
+  ],
+  "depth_backend": "onnx-cpu",
+  "depth_field_mae": 7.464338978024898e-07,
+  "sam_inferences": [
+    {
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "device": "cuda:0",
+      "inference_ms": 236.83,
+      "sam_image_cache_hit": false
+    },
+    {
+      "model": "sam2",
+      "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "device": "cuda:0",
+      "inference_ms": 18.83,
+      "sam_image_cache_hit": true
+    }
+  ]
+}

@@ -1,0 +1,1477 @@
+{
+  "schema": 1,
+  "name": "VisionAgent-Bench",
+  "case_count": 60,
+  "seed": 82661,
+  "rows": [
+    {
+      "id": "image-count",
+      "mode": "fixed",
+      "category": "image",
+      "split": "pilot",
+      "latency_ms": 3807.07,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 23.566,
+          "artifact_write_ms": 1.417,
+          "tool_ms": 3324.951,
+          "verification_ms": 15.5
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-geometry",
+      "mode": "fixed",
+      "category": "image",
+      "split": "pilot",
+      "latency_ms": 561.81,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata",
+        "transform_image"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "dimensions": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 64.692,
+          "verification_ms": 0.064
+        },
+        "preview": {
+          "artifact_validation_ms": 1.858,
+          "artifact_write_ms": 0.375,
+          "tool_ms": 61.56,
+          "verification_ms": 9.04
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-person",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 722.99,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 49.924,
+          "artifact_write_ms": 1.023,
+          "tool_ms": 127.173,
+          "verification_ms": 19.084
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-cat",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 3436.61,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 45.569,
+          "artifact_write_ms": 1.488,
+          "tool_ms": 2921.001,
+          "verification_ms": 16.288
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-ocr",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "applicability": "missing public fixture"
+    },
+    {
+      "id": "image-exif",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 272.92,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": null,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 12.968,
+          "verification_ms": 0.045
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-classify",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 481.5,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "classify_image"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 8.568,
+          "artifact_write_ms": 0.339,
+          "model_init_ms": 59.31,
+          "tool_ms": 184.149,
+          "verification_ms": 1.802,
+          "weights_to_device_ms": 9.285
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-pose",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 1328.9,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_pose"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 33.938,
+          "artifact_write_ms": 0.839,
+          "model_init_ms": 551.52,
+          "tool_ms": 1019.509,
+          "verification_ms": 15.277,
+          "weights_to_device_ms": 52.049
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-compare",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "success": false,
+      "task_state": "http_422",
+      "error": "[{'loc': ['reference_id'], 'msg': 'Field required', 'type': 'missing'}]"
+    },
+    {
+      "id": "image-empty",
+      "mode": "fixed",
+      "category": "image",
+      "split": "holdout",
+      "latency_ms": 6812.22,
+      "success": false,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": false,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_open_vocab"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 9.659,
+          "artifact_write_ms": 1.169,
+          "forward_dispatch_ms": 806.409,
+          "input_transfer_ms": 11.64,
+          "model_init_ms": 3684.174,
+          "output_transfer_ms": 0.154,
+          "postprocess_ms": 8.719,
+          "preprocess_ms": 57.676,
+          "tool_ms": 6347.448,
+          "verification_ms": 11.393,
+          "weights_to_device_ms": 1637.803
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-cat",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "pilot",
+      "latency_ms": 1188.6,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects",
+        "segment_instances"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "locate": {
+          "artifact_validation_ms": 19.543,
+          "artifact_write_ms": 1.516,
+          "tool_ms": 148.888,
+          "verification_ms": 18.275
+        },
+        "mask": {
+          "artifact_validation_ms": 20.981,
+          "artifact_write_ms": 2.191,
+          "model_init_ms": 82.575,
+          "tool_ms": 561.297,
+          "verification_ms": 24.988,
+          "weights_to_device_ms": 176.716
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-both",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "pilot",
+      "latency_ms": 1169.01,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "detect_open_vocab",
+        "segment_instances"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "detect": {
+          "artifact_validation_ms": 19.358,
+          "artifact_write_ms": 0.772,
+          "forward_dispatch_ms": 169.747,
+          "input_transfer_ms": 2.161,
+          "output_transfer_ms": 0.109,
+          "postprocess_ms": 1.527,
+          "preprocess_ms": 28.18,
+          "tool_ms": 282.31,
+          "verification_ms": 17.321
+        },
+        "segment": {
+          "artifact_validation_ms": 22.003,
+          "artifact_write_ms": 1.813,
+          "tool_ms": 295.247,
+          "verification_ms": 21.635
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-room",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "seg-click",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "latency_ms": 290.69,
+      "success": false,
+      "task_state": "failed",
+      "error": "Choose detection boxes, explicit boxes, or point prompts.",
+      "valid_plan": true,
+      "tool_selection": false,
+      "grounded": false,
+      "artifact_complete": false,
+      "multi_step_complete": false,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {}
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-box",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "latency_ms": 245.78,
+      "success": false,
+      "task_state": "failed",
+      "error": "Choose detection boxes, explicit boxes, or point prompts.",
+      "valid_plan": true,
+      "tool_selection": false,
+      "grounded": false,
+      "artifact_complete": false,
+      "multi_step_complete": false,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {}
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-transform",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "seg-crop",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "seg-cascade",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "seg-resize-ref",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "seg-audit",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "video-frame-detect",
+      "mode": "fixed",
+      "category": "video",
+      "split": "pilot",
+      "latency_ms": 1220.24,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "extract_frame",
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "frame": {
+          "artifact_validation_ms": 3.416,
+          "artifact_write_ms": 0.532,
+          "tool_ms": 105.464,
+          "verification_ms": 11.451
+        },
+        "detect": {
+          "artifact_validation_ms": 41.425,
+          "artifact_write_ms": 1.307,
+          "tool_ms": 147.77,
+          "verification_ms": 23.592
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-midpoint",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "video-repair",
+      "mode": "fixed",
+      "category": "video",
+      "split": "fault",
+      "latency_ms": 486.89,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 1,
+      "node_tools": [
+        "extract_frame"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "frame": {
+          "artifact_validation_ms": 2.011,
+          "artifact_write_ms": 0.475,
+          "tool_ms": 103.034,
+          "verification_ms": 7.66
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-sample",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 766.23,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "sample_video"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 35.354,
+          "artifact_write_ms": 1.879,
+          "tool_ms": 281.985,
+          "verification_ms": 44.422
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-scenes",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 1110.16,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "sample_video"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 25.137,
+          "artifact_write_ms": 5.074,
+          "tool_ms": 561.304,
+          "verification_ms": 121.044
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-clip",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 2014.44,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "clip_video"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 12.381,
+          "artifact_write_ms": 0.439,
+          "tool_ms": 1611.49,
+          "verification_ms": 1.528
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-track",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 6525.34,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "track_video",
+        "video_count_windows"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "tracks": {
+          "artifact_validation_ms": 19.659,
+          "artifact_write_ms": 0.872,
+          "tool_ms": 5031.066,
+          "verification_ms": 31.071
+        },
+        "counts": {
+          "artifact_validation_ms": 14.531,
+          "artifact_write_ms": 0.444,
+          "tool_ms": 20.661,
+          "verification_ms": 1.917
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-windows",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 5616.19,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "track_video",
+        "video_count_windows"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "tracks": {
+          "artifact_validation_ms": 15.229,
+          "artifact_write_ms": 1.423,
+          "tool_ms": 5127.429,
+          "verification_ms": 18.98
+        },
+        "counts": {
+          "artifact_validation_ms": 13.809,
+          "artifact_write_ms": 0.348,
+          "tool_ms": 20.18,
+          "verification_ms": 1.35
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-metadata",
+      "mode": "fixed",
+      "category": "video",
+      "split": "holdout",
+      "latency_ms": 278.62,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": null,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 16.876,
+          "verification_ms": 0.045
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "video-semantics",
+      "mode": "fixed",
+      "category": "video",
+      "split": "pilot",
+      "success": false,
+      "task_state": "http_422",
+      "error": "Unavailable tool: summarize_video."
+    },
+    {
+      "id": "geo-depth",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "pilot",
+      "latency_ms": 1361.71,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "estimate_depth"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 32.272,
+          "artifact_write_ms": 4.749,
+          "forward_dispatch_ms": 259.533,
+          "input_transfer_ms": 1.992,
+          "model_init_ms": 82.291,
+          "output_transfer_ms": 16.566,
+          "postprocess_ms": 0.215,
+          "preprocess_ms": 26.146,
+          "tool_ms": 843.594,
+          "verification_ms": 73.551,
+          "weights_to_device_ms": 128.964
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-nearest",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "pilot",
+      "latency_ms": 3773.1,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 4,
+      "replans": 0,
+      "node_tools": [
+        "detect_open_vocab",
+        "estimate_depth",
+        "segment_instances",
+        "make_point_cloud"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "detect": {
+          "artifact_validation_ms": 15.974,
+          "artifact_write_ms": 1.23,
+          "forward_dispatch_ms": 213.63,
+          "input_transfer_ms": 2.573,
+          "output_transfer_ms": 0.133,
+          "postprocess_ms": 2.416,
+          "preprocess_ms": 38.587,
+          "tool_ms": 400.734,
+          "verification_ms": 13.025
+        },
+        "depth": {
+          "artifact_validation_ms": 23.845,
+          "artifact_write_ms": 2.719,
+          "forward_dispatch_ms": 9.47,
+          "input_transfer_ms": 1.191,
+          "output_transfer_ms": 44.421,
+          "postprocess_ms": 0.085,
+          "preprocess_ms": 37.19,
+          "tool_ms": 437.61,
+          "verification_ms": 77.636
+        },
+        "segment": {
+          "artifact_validation_ms": 28.11,
+          "artifact_write_ms": 3.352,
+          "tool_ms": 446.284,
+          "verification_ms": 33.076
+        },
+        "geometry": {
+          "artifact_validation_ms": 19.161,
+          "artifact_write_ms": 3.867,
+          "tool_ms": 1683.497,
+          "verification_ms": 62.086
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-scene",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 1545.07,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "estimate_depth",
+        "make_point_cloud"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "depth": {
+          "artifact_validation_ms": 23.146,
+          "artifact_write_ms": 3.27,
+          "forward_dispatch_ms": 8.201,
+          "input_transfer_ms": 1.1,
+          "output_transfer_ms": 223.252,
+          "postprocess_ms": 0.081,
+          "preprocess_ms": 30.766,
+          "tool_ms": 743.024,
+          "verification_ms": 77.864
+        },
+        "cloud": {
+          "artifact_validation_ms": 16.981,
+          "artifact_write_ms": 2.186,
+          "tool_ms": 225.106,
+          "verification_ms": 17.428
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-camera",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 5020.2,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "estimate_camera_geometry"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 52.725,
+          "artifact_write_ms": 9.081,
+          "model_init_ms": 2512.369,
+          "tool_ms": 4478.848,
+          "verification_ms": 21.292,
+          "weights_to_device_ms": 398.413
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-sample",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-box",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-mask",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-filter",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-cloud-stats",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-units",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 1350.13,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "estimate_depth",
+        "make_point_cloud"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "depth": {
+          "artifact_validation_ms": 38.314,
+          "artifact_write_ms": 2.816,
+          "forward_dispatch_ms": 10.017,
+          "input_transfer_ms": 2.019,
+          "output_transfer_ms": 284.85,
+          "postprocess_ms": 0.08,
+          "preprocess_ms": 28.109,
+          "tool_ms": 692.692,
+          "verification_ms": 79.809
+        },
+        "cloud": {
+          "artifact_validation_ms": 15.999,
+          "artifact_write_ms": 1.45,
+          "tool_ms": 203.675,
+          "verification_ms": 16.6
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-sfm",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 20680.59,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "reconstruct_scene"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "reconstruct": {
+          "artifact_validation_ms": 4.209,
+          "artifact_write_ms": 1.112,
+          "tool_ms": 20289.657,
+          "verification_ms": 17.453
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-sfm-small",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 11434.88,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "reconstruct_scene"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 19.348,
+          "artifact_write_ms": 0.64,
+          "tool_ms": 10583.631,
+          "verification_ms": 17.06
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-left-right",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "geo-depth-viz",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "holdout",
+      "latency_ms": 1092.82,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "estimate_depth"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 41.536,
+          "artifact_write_ms": 2.657,
+          "forward_dispatch_ms": 8.245,
+          "input_transfer_ms": 3.871,
+          "output_transfer_ms": 283.844,
+          "postprocess_ms": 0.069,
+          "preprocess_ms": 26.762,
+          "tool_ms": 661.713,
+          "verification_ms": 71.182
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-depth-ref",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "followup",
+      "success": false,
+      "task_state": "http_422",
+      "error": "[{'loc': ['depth_id'], 'msg': 'Field required', 'type': 'missing'}]"
+    },
+    {
+      "id": "data-normal",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "latency_ms": 524.25,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "train_inspection"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 29.574,
+          "artifact_write_ms": 0.867,
+          "tool_ms": 119.17,
+          "verification_ms": 3.098
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "data-inspect",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "latency_ms": 712.05,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "train_inspection",
+        "inspect_samples"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "normal": {
+          "artifact_validation_ms": 34.452,
+          "artifact_write_ms": 1.57,
+          "tool_ms": 82.711,
+          "verification_ms": 5.63
+        },
+        "inspect": {
+          "artifact_validation_ms": 29.795,
+          "artifact_write_ms": 1.498,
+          "tool_ms": 144.281,
+          "verification_ms": 25.391
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "data-create",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "latency_ms": 478.99,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "create_dataset"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 18.939,
+          "artifact_write_ms": 0.351,
+          "tool_ms": 29.283,
+          "verification_ms": 1.643
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "data-auto",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "data-coco",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "latency_ms": 3211.43,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 4,
+      "replans": 0,
+      "node_tools": [
+        "create_dataset",
+        "auto_label_dataset",
+        "export_dataset",
+        "export_dataset"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "dataset": {
+          "artifact_validation_ms": 14.245,
+          "artifact_write_ms": 0.351,
+          "tool_ms": 30.741,
+          "verification_ms": 1.388
+        },
+        "label": {
+          "artifact_validation_ms": 68.875,
+          "artifact_write_ms": 5.377,
+          "forward_dispatch_ms": 506.02,
+          "input_transfer_ms": 10.806,
+          "output_transfer_ms": 0.23,
+          "postprocess_ms": 3.0,
+          "preprocess_ms": 43.039,
+          "tool_ms": 1415.356,
+          "verification_ms": 97.483
+        },
+        "coco": {
+          "artifact_validation_ms": 21.141,
+          "artifact_write_ms": 0.955,
+          "tool_ms": 322.643,
+          "verification_ms": 0.726
+        },
+        "yolo": {
+          "artifact_validation_ms": 25.08,
+          "artifact_write_ms": 0.475,
+          "tool_ms": 233.323,
+          "verification_ms": 2.769
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "data-yolo",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "success": false,
+      "task_state": "http_422",
+      "error": "result.artifact_id has an unattached or incompatible artifact."
+    },
+    {
+      "id": "data-parallel",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "latency_ms": 4326.99,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 4,
+      "replans": 0,
+      "node_tools": [
+        "create_dataset",
+        "auto_label_dataset",
+        "export_dataset",
+        "export_dataset"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "dataset": {
+          "artifact_validation_ms": 9.967,
+          "artifact_write_ms": 0.313,
+          "tool_ms": 27.853,
+          "verification_ms": 1.669
+        },
+        "label": {
+          "artifact_validation_ms": 89.289,
+          "artifact_write_ms": 5.773,
+          "forward_dispatch_ms": 470.566,
+          "input_transfer_ms": 4.543,
+          "output_transfer_ms": 0.265,
+          "postprocess_ms": 4.946,
+          "preprocess_ms": 44.755,
+          "tool_ms": 1374.403,
+          "verification_ms": 70.477
+        },
+        "yolo": {
+          "artifact_validation_ms": 13.196,
+          "artifact_write_ms": 0.479,
+          "tool_ms": 186.655,
+          "verification_ms": 1.271
+        },
+        "coco": {
+          "artifact_validation_ms": 14.153,
+          "artifact_write_ms": 0.881,
+          "tool_ms": 321.979,
+          "verification_ms": 16.335
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "data-review",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "followup",
+      "success": false,
+      "task_state": "http_422",
+      "error": "result.artifact_id has an unattached or incompatible artifact."
+    },
+    {
+      "id": "data-no-mask",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "data-split",
+      "mode": "fixed",
+      "category": "dataset",
+      "split": "holdout",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "fault-invalid-image",
+      "mode": "fixed",
+      "category": "recovery",
+      "split": "fault",
+      "latency_ms": 267.46,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": null,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 7.346,
+          "verification_ms": 0.039
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "fault-artifact",
+      "mode": "fixed",
+      "category": "recovery",
+      "split": "fault",
+      "success": false,
+      "task_state": "http_422",
+      "error": "[{'loc': ['depth_id'], 'msg': 'Field required', 'type': 'missing'}]"
+    },
+    {
+      "id": "fault-model",
+      "mode": "fixed",
+      "category": "recovery",
+      "split": "fault",
+      "success": false,
+      "task_state": "http_422",
+      "error": "[{'loc': ['queries'], 'msg': 'Field required', 'type': 'missing'}]"
+    },
+    {
+      "id": "followup-mask",
+      "mode": "fixed",
+      "category": "recovery",
+      "split": "followup",
+      "applicability": "No fixed baseline was defined for this combination."
+    },
+    {
+      "id": "fault-cold-restart",
+      "mode": "fixed",
+      "category": "recovery",
+      "split": "fault",
+      "latency_ms": 1090.19,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "estimate_depth"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 28.171,
+          "artifact_write_ms": 2.592,
+          "forward_dispatch_ms": 8.802,
+          "input_transfer_ms": 2.17,
+          "output_transfer_ms": 325.345,
+          "postprocess_ms": 0.068,
+          "preprocess_ms": 26.223,
+          "tool_ms": 699.55,
+          "verification_ms": 82.327
+        }
+      },
+      "usage": []
+    }
+  ],
+  "groups": {
+    "fixed": {
+      "selected": 60,
+      "evaluated": 42,
+      "metrics": {
+        "success": {
+          "passed": 32,
+          "n": 42
+        },
+        "valid_plan": {
+          "passed": 35,
+          "n": 35
+        },
+        "tool_selection": {
+          "passed": 33,
+          "n": 35
+        },
+        "grounded": {
+          "passed": 32,
+          "n": 35
+        },
+        "artifact_complete": {
+          "passed": 30,
+          "n": 32
+        },
+        "multi_step_complete": {
+          "passed": 33,
+          "n": 35
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 35
+        }
+      },
+      "p50_ms": 1188.6,
+      "p95_ms": 8199.017999999987,
+      "tokens": 0
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="287" role="img" aria-label="Scheduler tail latency">
+<rect width="790" height="287" rx="14" fill="#F7F4EE"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#262521">
+<text x="27" y="40" font-size="25" fill="#262521" font-family="Georgia, serif">Scheduler tail latency</text>
+<text x="28" y="66" font-size="13" fill="#6E6A63">End-to-end P95 · RTX 3060 Laptop · 50 real local tasks per policy</text>
+<text x="28" y="115" font-size="14">no-cache</text>
+<rect x="216" y="99" width="345.02" height="21" rx="4" fill="#5D82A6"/>
+<text x="682" y="115" font-size="14">2311.61 ms</text>
+<text x="28" y="170" font-size="14">lru</text>
+<rect x="216" y="154" width="450.00" height="21" rx="4" fill="#5D82A6"/>
+<text x="682" y="170" font-size="14">3014.94 ms</text>
+<text x="28" y="225" font-size="14">resource-aware</text>
+<rect x="216" y="209" width="312.16" height="21" rx="4" fill="#6E8B74"/>
+<text x="682" y="225" font-size="14">2091.41 ms</text>
+</g></svg>

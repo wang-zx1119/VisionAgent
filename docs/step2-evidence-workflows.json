@@ -1,0 +1,258 @@
+{
+  "objects": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "detect_open_vocab",
+        "kind": "detections",
+        "device": "cuda:0",
+        "model": "grounding-dino",
+        "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "precision": "fp32",
+        "inference_ms": 258.67,
+        "load_ms": 1123.59,
+        "peak_vram_mb": 1317.97,
+        "peak_reserved_mb": 1406.0,
+        "counts": {
+          "person": 1,
+          "cat": 1
+        },
+        "total": 2
+      },
+      {
+        "tool": "segment_instances",
+        "kind": "mask",
+        "device": "cuda:0",
+        "model": "sam2",
+        "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "precision": "fp32",
+        "inference_ms": 117.97,
+        "load_ms": 190.51,
+        "peak_vram_mb": 498.14,
+        "peak_reserved_mb": 738.0,
+        "counts": {
+          "person": 1,
+          "cat": 1
+        },
+        "total": 2,
+        "areas": [
+          89880,
+          213136
+        ]
+      }
+    ]
+  },
+  "traffic": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "track_video",
+        "kind": "video",
+        "device": "cuda:0",
+        "tracks": 1,
+        "crossings": 1,
+        "directions": {
+          "negative_to_positive": 1
+        }
+      },
+      {
+        "tool": "video_count_windows",
+        "kind": "table",
+        "directions": {
+          "negative_to_positive": 1
+        }
+      }
+    ]
+  },
+  "room": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "detect_open_vocab",
+        "kind": "detections",
+        "device": "cuda:0",
+        "model": "grounding-dino",
+        "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "precision": "fp32",
+        "inference_ms": 341.55,
+        "load_ms": 806.71,
+        "peak_vram_mb": 1515.62,
+        "peak_reserved_mb": 1618.0,
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4
+      },
+      {
+        "tool": "segment_instances",
+        "kind": "mask",
+        "device": "cuda:0",
+        "model": "sam2",
+        "version": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "precision": "fp32",
+        "inference_ms": 152.19,
+        "load_ms": 188.18,
+        "peak_vram_mb": 498.14,
+        "peak_reserved_mb": 738.0,
+        "counts": {
+          "sofa": 1,
+          "chair": 1,
+          "lamp": 1,
+          "table": 1
+        },
+        "total": 4,
+        "areas": [
+          89114,
+          23618,
+          5534,
+          113437
+        ]
+      },
+      {
+        "tool": "estimate_depth",
+        "kind": "depth",
+        "device": "cuda:0",
+        "model": "depth-anything",
+        "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+        "precision": "fp32",
+        "inference_ms": 117.91,
+        "load_ms": 227.35,
+        "peak_vram_mb": 325.52,
+        "peak_reserved_mb": 450.0,
+        "scale": "relative_inverse_depth"
+      },
+      {
+        "tool": "make_point_cloud",
+        "kind": "point_cloud",
+        "geometry": "relative_depth_backprojection",
+        "point_count": 120827,
+        "relations": [
+          {
+            "nearer": 4,
+            "farther": 1
+          },
+          {
+            "nearer": 1,
+            "farther": 2
+          },
+          {
+            "nearer": 2,
+            "farther": 3
+          }
+        ]
+      }
+    ]
+  },
+  "sfm": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "reconstruct_scene",
+        "kind": "point_cloud",
+        "device": "cpu",
+        "model": "PyCOLMAP",
+        "version": "3.13.0",
+        "scale": "uncalibrated_similarity",
+        "geometry": "sparse_sfm",
+        "point_count": 1760,
+        "registered_images": 5,
+        "reprojection_error_pixels": 0.23729495749662616
+      }
+    ]
+  },
+  "inspection": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "train_inspection",
+        "kind": "inspection",
+        "device": "cuda:0",
+        "model": "mobilenet",
+        "version": "IMAGENET1K_V1",
+        "precision": "fp32",
+        "inference_ms": 23.76,
+        "load_ms": 104.05,
+        "peak_vram_mb": 90.4,
+        "peak_reserved_mb": 126.0
+      },
+      {
+        "tool": "inspect_samples",
+        "kind": "inspection",
+        "device": "cuda:0",
+        "model": "mobilenet",
+        "version": "IMAGENET1K_V1",
+        "precision": "fp32",
+        "inference_ms": 11.01,
+        "load_ms": 0,
+        "peak_vram_mb": 87.91,
+        "peak_reserved_mb": 126.0,
+        "anomalies": 1,
+        "scores": [
+          {
+            "score": 0.1224244236946106,
+            "anomaly": false
+          },
+          {
+            "score": 1.024227499961853,
+            "anomaly": true
+          }
+        ]
+      }
+    ]
+  },
+  "dataset": {
+    "status": "completed",
+    "error": null,
+    "results": [
+      {
+        "tool": "create_dataset",
+        "kind": "dataset",
+        "counts": {}
+      },
+      {
+        "tool": "auto_label_dataset",
+        "kind": "dataset",
+        "counts": {
+          "person": 2,
+          "cat": 2
+        }
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "coco-segmentation",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "yolo-segmentation",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "coco-detection",
+        "annotations": 4,
+        "archive_validated": true
+      },
+      {
+        "tool": "export_dataset",
+        "kind": "dataset",
+        "format": "yolo-detection",
+        "annotations": 4,
+        "archive_validated": true
+      }
+    ]
+  }
+}

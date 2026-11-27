@@ -1,0 +1,16 @@
+.git
+.local
+.venv
+**/node_modules
+**/dist
+.env
+var
+__pycache__
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.key
+*.pem

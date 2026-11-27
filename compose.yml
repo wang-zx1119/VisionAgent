@@ -1,0 +1,16 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/var/data
+      DEVICE: cpu
+    volumes:
+      - studio-data:/app/var/data
+    init: true
+volumes:
+  studio-data:

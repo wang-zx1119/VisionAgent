@@ -1,0 +1,21 @@
+{
+  "currency": "CNY",
+  "pricing": "peak upper bound, 2026-11-27",
+  "ceiling_cny": 30,
+  "estimated_or_reserved_cny": 0.29823728,
+  "remaining_cny": 29.70176272,
+  "requests": 55,
+  "with_metered_usage": 55,
+  "estimated_tokens": {
+    "prompt_tokens": 126374,
+    "completion_tokens": 13338,
+    "total_tokens": 139712,
+    "prompt_cache_hit_tokens": 31232,
+    "prompt_cache_miss_tokens": 95142,
+    "reasoning_tokens": 147
+  },
+  "categories_cny": {
+    "pilot": 0.17232448,
+    "benchmark": 0.1259128
+  }
+}

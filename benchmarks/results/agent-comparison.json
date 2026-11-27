@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "name": "VisionAgent-Bench",
+  "case_count": 60,
+  "seed": 82661,
+  "rows": [
+    {
+      "id": "image-count",
+      "mode": "schema",
+      "category": "image",
+      "split": "pilot",
+      "latency_ms": 3301.78,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "detect": {
+          "artifact_validation_ms": 39.547,
+          "artifact_write_ms": 1.274,
+          "tool_ms": 231.961,
+          "verification_ms": 17.306
+        }
+      },
+      "usage": [
+        {
+          "stage": "planner",
+          "prompt_tokens": 5076,
+          "completion_tokens": 228,
+          "total_tokens": 5304,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 4052,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.00996896,
+          "estimated_usd": null
+        },
+        {
+          "stage": "grounded_summary",
+          "prompt_tokens": 132,
+          "completion_tokens": 55,
+          "total_tokens": 187,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 132,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.000704,
+          "estimated_usd": null
+        }
+      ]
+    },
+    {
+      "id": "image-count",
+      "mode": "fixed",
+      "category": "image",
+      "split": "pilot",
+      "latency_ms": 511.59,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 1,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "result": {
+          "artifact_validation_ms": 28.996,
+          "artifact_write_ms": 1.599,
+          "tool_ms": 222.442,
+          "verification_ms": 12.972
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "image-count",
+      "mode": "vlm-only",
+      "category": "image",
+      "split": "pilot",
+      "comparison": "shared_facts_only",
+      "success": false,
+      "latency_ms": 659.04,
+      "usage": [
+        {
+          "prompt_tokens": 246,
+          "completion_tokens": 16,
+          "total_tokens": 262,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 246,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.00062,
+          "estimated_usd": null
+        }
+      ]
+    },
+    {
+      "id": "seg-cat",
+      "mode": "schema",
+      "category": "segmentation",
+      "split": "pilot",
+      "latency_ms": 8738.37,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects",
+        "segment_instances"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "detect_cat": {
+          "artifact_validation_ms": 20.158,
+          "artifact_write_ms": 1.198,
+          "tool_ms": 233.328,
+          "verification_ms": 14.98
+        },
+        "segment_cat": {
+          "artifact_validation_ms": 15.363,
+          "artifact_write_ms": 1.582,
+          "tool_ms": 430.07,
+          "verification_ms": 27.522
+        }
+      },
+      "usage": [
+        {
+          "stage": "planner",
+          "prompt_tokens": 5081,
+          "completion_tokens": 326,
+          "total_tokens": 5407,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 4057,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.01076296,
+          "estimated_usd": null
+        },
+        {
+          "stage": "grounded_summary",
+          "prompt_tokens": 186,
+          "completion_tokens": 104,
+          "total_tokens": 290,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 186,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.001204,
+          "estimated_usd": null
+        }
+      ]
+    },
+    {
+      "id": "seg-cat",
+      "mode": "fixed",
+      "category": "segmentation",
+      "split": "pilot",
+      "latency_ms": 1304.56,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 2,
+      "replans": 0,
+      "node_tools": [
+        "detect_objects",
+        "segment_instances"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "locate": {
+          "artifact_validation_ms": 20.303,
+          "artifact_write_ms": 1.627,
+          "tool_ms": 203.427,
+          "verification_ms": 21.66
+        },
+        "mask": {
+          "artifact_validation_ms": 18.111,
+          "artifact_write_ms": 1.806,
+          "tool_ms": 539.754,
+          "verification_ms": 17.88
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "seg-cat",
+      "mode": "vlm-only",
+      "category": "segmentation",
+      "split": "pilot",
+      "comparison": "shared_facts_only",
+      "success": true,
+      "latency_ms": 786.84,
+      "usage": [
+        {
+          "prompt_tokens": 250,
+          "completion_tokens": 10,
+          "total_tokens": 260,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 250,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.00058,
+          "estimated_usd": null
+        }
+      ]
+    },
+    {
+      "id": "geo-nearest",
+      "mode": "schema",
+      "category": "geometry",
+      "split": "pilot",
+      "latency_ms": 15642.91,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 6,
+      "replans": 0,
+      "node_tools": [
+        "media_metadata",
+        "detect_open_vocab",
+        "estimate_depth",
+        "segment_instances",
+        "make_point_cloud",
+        "inspect_point_cloud"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "meta": {
+          "artifact_validation_ms": 0.001,
+          "tool_ms": 10.205,
+          "verification_ms": 0.044
+        },
+        "detect": {
+          "artifact_validation_ms": 18.127,
+          "artifact_write_ms": 1.018,
+          "forward_dispatch_ms": 572.932,
+          "input_transfer_ms": 7.824,
+          "model_init_ms": 819.752,
+          "output_transfer_ms": 0.139,
+          "postprocess_ms": 10.742,
+          "preprocess_ms": 59.186,
+          "tool_ms": 2751.143,
+          "verification_ms": 13.455,
+          "weights_to_device_ms": 1149.379
+        },
+        "depth": {
+          "artifact_validation_ms": 45.943,
+          "artifact_write_ms": 2.718,
+          "forward_dispatch_ms": 10.487,
+          "input_transfer_ms": 1.143,
+          "output_transfer_ms": 42.623,
+          "postprocess_ms": 0.066,
+          "preprocess_ms": 28.879,
+          "tool_ms": 999.575,
+          "verification_ms": 31.888
+        },
+        "mask": {
+          "artifact_validation_ms": 44.74,
+          "artifact_write_ms": 5.14,
+          "tool_ms": 679.539,
+          "verification_ms": 146.188
+        },
+        "cloud": {
+          "artifact_validation_ms": 18.956,
+          "artifact_write_ms": 3.357,
+          "tool_ms": 482.447,
+          "verification_ms": 52.578
+        },
+        "inspect": {
+          "artifact_validation_ms": 8.886,
+          "artifact_write_ms": 0.33,
+          "tool_ms": 62.285,
+          "verification_ms": 1.764
+        }
+      },
+      "usage": [
+        {
+          "stage": "planner",
+          "prompt_tokens": 5098,
+          "completion_tokens": 707,
+          "total_tokens": 5805,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 4074,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.01384496,
+          "estimated_usd": null
+        },
+        {
+          "stage": "grounded_summary",
+          "prompt_tokens": 849,
+          "completion_tokens": 188,
+          "total_tokens": 1037,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 849,
+          "reasoning_tokens": null,
+          "estimated_peak_cny": 0.003202,
+          "estimated_usd": null
+        }
+      ]
+    },
+    {
+      "id": "geo-nearest",
+      "mode": "fixed",
+      "category": "geometry",
+      "split": "pilot",
+      "latency_ms": 2798.85,
+      "success": true,
+      "task_state": "completed",
+      "error": null,
+      "valid_plan": true,
+      "tool_selection": true,
+      "grounded": true,
+      "artifact_complete": true,
+      "multi_step_complete": true,
+      "tool_calls": 4,
+      "replans": 0,
+      "node_tools": [
+        "detect_open_vocab",
+        "estimate_depth",
+        "segment_instances",
+        "make_point_cloud"
+      ],
+      "semantic_checked": false,
+      "node_timings": {
+        "detect": {
+          "artifact_validation_ms": 9.742,
+          "artifact_write_ms": 1.57,
+          "forward_dispatch_ms": 376.094,
+          "input_transfer_ms": 9.737,
+          "output_transfer_ms": 0.226,
+          "postprocess_ms": 2.52,
+          "preprocess_ms": 44.418,
+          "tool_ms": 576.645,
+          "verification_ms": 18.728
+        },
+        "depth": {
+          "artifact_validation_ms": 50.984,
+          "artifact_write_ms": 2.624,
+          "forward_dispatch_ms": 7.903,
+          "input_transfer_ms": 1.076,
+          "output_transfer_ms": 45.927,
+          "postprocess_ms": 0.067,
+          "preprocess_ms": 28.434,
+          "tool_ms": 405.454,
+          "verification_ms": 79.05
+        },
+        "segment": {
+          "artifact_validation_ms": 27.647,
+          "artifact_write_ms": 3.629,
+          "tool_ms": 456.797,
+          "verification_ms": 90.289
+        },
+        "geometry": {
+          "artifact_validation_ms": 27.513,
+          "artifact_write_ms": 4.298,
+          "tool_ms": 380.457,
+          "verification_ms": 70.667
+        }
+      },
+      "usage": []
+    },
+    {
+      "id": "geo-nearest",
+      "mode": "vlm-only",
+      "category": "geometry",
+      "split": "pilot",
+      "applicability": "structured artifacts or scoring contract unavailable"
+    }
+  ],
+  "groups": {
+    "schema": {
+      "selected": 3,
+      "evaluated": 3,
+      "metrics": {
+        "success": {
+          "passed": 3,
+          "n": 3
+        },
+        "valid_plan": {
+          "passed": 3,
+          "n": 3
+        },
+        "tool_selection": {
+          "passed": 3,
+          "n": 3
+        },
+        "grounded": {
+          "passed": 3,
+          "n": 3
+        },
+        "artifact_complete": {
+          "passed": 3,
+          "n": 3
+        },
+        "multi_step_complete": {
+          "passed": 3,
+          "n": 3
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 3
+        }
+      },
+      "p50_ms": 8738.37,
+      "p95_ms": 14952.456,
+      "tokens": 18030
+    },
+    "fixed": {
+      "selected": 3,
+      "evaluated": 3,
+      "metrics": {
+        "success": {
+          "passed": 3,
+          "n": 3
+        },
+        "valid_plan": {
+          "passed": 3,
+          "n": 3
+        },
+        "tool_selection": {
+          "passed": 3,
+          "n": 3
+        },
+        "grounded": {
+          "passed": 3,
+          "n": 3
+        },
+        "artifact_complete": {
+          "passed": 3,
+          "n": 3
+        },
+        "multi_step_complete": {
+          "passed": 3,
+          "n": 3
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 3
+        }
+      },
+      "p50_ms": 1304.56,
+      "p95_ms": 2649.421,
+      "tokens": 0
+    },
+    "vlm-only": {
+      "selected": 3,
+      "evaluated": 2,
+      "metrics": {
+        "success": {
+          "passed": 1,
+          "n": 2
+        },
+        "valid_plan": {
+          "passed": 0,
+          "n": 0
+        },
+        "tool_selection": {
+          "passed": 0,
+          "n": 0
+        },
+        "grounded": {
+          "passed": 0,
+          "n": 0
+        },
+        "artifact_complete": {
+          "passed": 0,
+          "n": 0
+        },
+        "multi_step_complete": {
+          "passed": 0,
+          "n": 0
+        },
+        "semantic_checked": {
+          "passed": 0,
+          "n": 0
+        }
+      },
+      "p50_ms": 722.94,
+      "p95_ms": 780.45,
+      "tokens": 522
+    }
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "cuda_runtime": "12.8",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "memory_mb": 6144
+      }
+    ]
+  }
+}
